@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 36 — HVAC & Refrigeration Engineering Lab"
+abstract: "Interactive bilingual university lab: labelled Magnus/Stull psychrometrics, simplified steady-state cooling/heating load, generic vapour-compression cycle with Carnot COP and second-law efficiency, airside duct and fan laws, chilled/hot water coil, pump and LMTD, annual energy, cost and simple payback, and strict CSV with load-temperature regression. Educational simplified models with documented limits; not HVAC design or ASHRAE/code compliance."
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-27"
+url: "https://murtaza-omr.github.io/lab-hvac-refrigeration/"
+repository-code: "https://github.com/Murtaza-omr/lab-hvac-refrigeration"
+license: MIT
+keywords:
+  - HVAC
+  - refrigeration
+  - psychrometrics
+  - cooling load
+  - vapour compression cycle
+  - LMTD
+  - MURTAZA ENGINEERING & TECHNOLOGY LABS

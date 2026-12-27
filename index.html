@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 36 — مختبر هندسة التكييف والتبريد | HVAC &amp; Refrigeration Engineering Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: سيكرومترية، حمل تبريد/تدفئة مبسّط موسوم، دورة انضغاط بخار عامة، جانب هواء ومجاري ومروحة، ماء مبرد/ساخن ومضخة وLMTD، طاقة وكلفة واسترداد، وCSV صارم بانحدار حمل–حرارة. نماذج تعليمية موسومة وحدود موثقة. المطور مرتضى / Developer Mortada.">
+<style>:root{--bg:#050b18;--bg2:#0a1428;--card:rgba(16,30,58,.72);--line:rgba(56,225,255,.28);--txt:#eaf6ff;--mut:#9fc3dd;--em:#34ffb2;--cy:#38e1ff;--vi:#8a7dff;--pk:#ff5ea8;--warn:#ffd166;--bad:#ff7b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#10294f 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--txt);line-height:1.65}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+a{color:var(--cy)}h1{font-size:clamp(1.7rem,5vw,3rem);margin:.2em 0;line-height:1.25}
+h2{font-size:clamp(1.25rem,3.4vw,1.8rem);margin:.2em 0 .4em}h3{margin:.6em 0 .3em}
+nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:rgba(6,14,30,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px}
+nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:4px 8px;border-radius:10px}
+nav a:hover{background:rgba(56,225,255,.14)}
+.brand{font-weight:900;letter-spacing:.06em;color:var(--em)}
+.spacer{flex:1}
+button,.btn{background:linear-gradient(90deg,#0e5f4a,#0b4a6e,#3b2f7a);color:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:.95rem}
+button:hover{filter:brightness(1.25)}
+.hero{text-align:center;padding:26px 10px 8px}
+.hero .sub{color:var(--mut);max-width:860px;margin:8px auto}
+.badge{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--em);font-weight:800;font-size:.85rem;background:rgba(52,255,178,.08)}
+.warnbox{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.08);border-radius:14px;padding:10px 14px;margin:14px auto;max-width:960px;color:#ffe9b8;font-size:.94rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.kpi{background:rgba(10,24,48,.85);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.kpi .lab{color:var(--mut);font-size:.82rem;font-weight:700}
+.kpi .val{font-size:1.45rem;font-weight:900;color:var(--em);direction:ltr;unicode-bidi:embed}
+.kpi .unit{color:var(--mut);font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:.88rem;font-weight:700;color:var(--mut)}
+input,textarea,select{width:100%;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(4,12,26,.9);color:var(--txt);font-size:1rem}
+input:focus,textarea:focus{outline:2px solid var(--cy)}
+textarea{min-height:150px;font-family:Consolas,monospace;direction:ltr;text-align:left;font-size:.86rem}
+.out{background:rgba(4,12,26,.75);border:1px solid rgba(52,255,178,.35);border-radius:14px;padding:12px 14px;margin-top:12px;white-space:pre-wrap;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.92rem;overflow-x:auto}
+html[dir="rtl"] .out{text-align:left}
+.err{color:var(--bad);font-weight:800}
+.note{color:var(--mut);font-size:.92rem}
+.eq{direction:ltr;text-align:left;background:rgba(138,125,255,.10);border:1px solid rgba(138,125,255,.4);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;overflow-x:auto;white-space:pre-wrap}
+canvas.chart{width:100%;height:260px;display:block;background:rgba(4,12,26,.7);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+th,td{border:1px solid rgba(56,225,255,.22);padding:6px 8px;text-align:center}
+th{background:rgba(56,225,255,.12)}
+.log{max-height:170px;overflow:auto;font-size:.88rem;color:var(--mut);direction:ltr;text-align:left;font-family:Consolas,monospace}
+footer{text-align:center;color:var(--mut);padding:26px 10px;border-top:1px solid var(--line);margin-top:30px}
+footer a{font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:90;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:radial-gradient(circle at 32% 28%,#ff8a8a,#e01e2b 55%,#8f0d18);cursor:pointer;box-shadow:0 10px 30px rgba(224,30,43,.5);padding:0}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;top:6px;left:4px;width:7px;height:9px;background:#141414;border-radius:50%}
+#sabPanel{position:fixed;bottom:94px;inset-inline-end:18px;z-index:91;width:min(380px,calc(100vw - 36px));max-height:70vh;display:none;flex-direction:column;background:rgba(8,18,38,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{padding:12px 16px;font-weight:900;background:linear-gradient(90deg,rgba(224,30,43,.35),rgba(56,225,255,.18))}
+#sabMsgs{padding:12px;overflow:auto;flex:1;font-size:.94rem}
+.msg{margin:8px 0;padding:9px 12px;border-radius:14px;white-space:pre-wrap}
+.msg.me{background:rgba(56,225,255,.16);margin-inline-start:34px}
+.msg.sab{background:rgba(255,255,255,.07);margin-inline-end:34px}
+#sabSug{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#sabSug button{font-size:.8rem;padding:6px 10px}
+#sabForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#sabForm input{flex:1;margin:0}
+#csvTable{overflow-x:auto}section.card{scroll-margin-top:110px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:8px}
+.out.err{border-color:rgba(255,123,123,.75);color:#ffc4c4}
+button,.btn{min-height:44px}
+nav a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+#sabSug button{min-height:44px;padding:10px 12px}
+@media(max-width:640px){.kpi .val{font-size:1.2rem}canvas.chart{height:220px}
+ nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ nav>*{flex:0 0 auto}
+ /* زر اللغة مثبت دائماً عند حافة nav المرئية مهما تمرّر (RTL: يسار، LTR: يمين) */
+ #langBtn{position:sticky;inset-inline-end:0;z-index:3;box-shadow:0 0 0 6px rgba(6,14,30,.92)}
+ .brand{font-size:.8rem}nav{gap:6px}nav a{font-size:.88rem;padding:10px 8px}
+ section.card{scroll-margin-top:86px}
+ .kpis{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+ .kpi{padding:10px 6px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="main">
+<span class="brand">LAB 36 · MURTAZA LABS</span>
+<a href="#dash" data-i18n="navDash">اللوحة</a><a href="#s1" data-i18n="navS1">السيكرومترية</a><a href="#s2" data-i18n="navS2">الحمل</a><a href="#s3" data-i18n="navS3">دورة التبريد</a><a href="#s4" data-i18n="navS4">جانب الهواء</a><a href="#s5" data-i18n="navS5">الماء والمضخة</a><a href="#s6" data-i18n="navS6">الطاقة والكلفة</a><a href="#s7">CSV</a><a href="#refs" data-i18n="navRefs">المراجع والحدود</a>
+<span class="spacer"></span>
+<button id="langBtn" type="button">English</button>
+</nav>
+
+<header class="hero">
+<span class="badge">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 36</span>
+<h1 data-i18n="title">مختبر هندسة التكييف والتبريد</h1>
+<p class="sub" data-i18n="subtitle">سيكرومترية (Magnus وStull التقريبيان موسومان)، حمل تبريد/تدفئة مبسّط موسوم، دورة انضغاط بخار عامة بـCOP كارنو وكفاءة قانون ثانٍ، جانب هواء ومجاري ومروحة، ماء مبرد/ساخن ومضخة وLMTD، طاقة سنوية وكلفة واسترداد بسيط، واستيراد CSV صارم بانحدار حمل–حرارة — حسابات حقيقية من مدخلاتك، بالعربي والإنجليزي، مع صابونة AI.</p>
+<p class="note"><strong data-i18n="credit">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA</p>
+<div class="warnbox" data-i18n="disclaimer">⚠️ نماذج تعليمية مبسّطة موسومة صراحة وحدودها موثقة داخل الصفحة — تعليمي فقط، ليس تصميم HVAC، ولا مطابقة ASHRAE أو أي كود، ولا اختيار معدات. العيّنة الافتراضية اصطناعية/تعليمية.</div>
+</header>
+
+<section class="card" id="dash">
+<h2 data-i18n="dashTitle">📊 لوحة التحكم — مؤشرات حية محسوبة</h2>
+<p class="note" data-i18n="dashNote">كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير. القيمة «—» تعني غير صالح أو غير معرّف في قسمه (مثلاً هواء جاف تماماً أو قيمة ثابتة لا تُعرّف نسبة).</p>
+<div class="kpis" id="kpis"></div>
+<div class="row">
+<button type="button" id="expCsv" data-i18n="expCsv">تصدير النتائج CSV</button>
+<button type="button" id="expJson" data-i18n="expJson">تصدير النتائج JSON</button>
+</div>
+<h3 data-i18n="logTitle">سجل أحداث الجلسة</h3>
+<div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<section class="card" id="s1">
+<h2 data-i18n="s1Title">1) السيكرومترية — هواء رطب (تقريبات موسومة)</h2>
+<p class="note" data-i18n="s1Note">ضغط تشبع بصيغة Magnus التقريبية (فوق الماء، وتحت الصفر فوق الجليد)، نسبة رطوبة W، إنثالبي h، نقطة ندى بعكس Magnus، حرارة بصيلة رطبة بتقريب Stull (2011) الموسوم، حجم نوعي وكثافة تقريبية. ليست جداول ASHRAE الدقيقة.</p>
+<div class="eq">pws ≈ 0.61094·exp(17.625·T/(T+243.04)) kPa   [Magnus, approximate; over ice below 0 °C]
+pw = RH·pws    W = 0.621945·pw/(P−pw)    h = 1.006·T + W·(2501+1.86·T) kJ/kg dry air
+Tdp from Magnus inverse    Tw ≈ Stull (2011) empirical fit [approximate]
+v = Ra·TK·(1+1.6078·W)/P  m³/kg dry air    ρ ≈ (1+W)/v</div>
+<div class="grid">
+<label><span data-i18n="psyT">حرارة جافة Tdb (°C)</span><input id="psyT" type="number" step="any" value="35"></label>
+<label><span data-i18n="psyRH">رطوبة نسبية RH (%)</span><input id="psyRH" type="number" step="any" value="40"></label>
+<label><span data-i18n="psyP">ضغط جوي P (kPa)</span><input id="psyP" type="number" step="any" value="101.325"></label>
+</div>
+<div class="out" id="out1" aria-live="polite"></div>
+<canvas class="chart" id="chPsych" role="img" aria-label="Enthalpy versus temperature at constant relative humidity" width="900" height="300"></canvas>
+</section>
+
+<section class="card" id="s2">
+<h2 data-i18n="s2Title">2) حمل التبريد/التدفئة — نموذج مبسّط موسوم (حالة مستقرة)</h2>
+<p class="note" data-i18n="s2Note">توصيل U·A·ΔT للجدران والسقف والزجاج، كسب شمسي = إشعاع×زجاج×SHGC، شاغلون محسوس/كامن، إنارة ومعدات، وتسرّب هواء ACH بمحسوس وكامن (ΔW). حالة مستقرة مبسّطة: ليس CLTD ولا RTS ولا محاكاة ساعية، وΔT موجب يعني الخارج أسخن (تبريد) وسالب يعني تدفئة والكسب الشمسي/الداخلي يخصم منها.</p>
+<div class="eq">Qcond = Σ(U·A)·ΔT    Qsolar = I·Aglass·SHGC
+Qinf,sens = ṁ·cp·ΔT ,  ṁ = ρ·ACH·V/3600 ,  ρ≈1.2 kg/m³, cp≈1.006 kJ/kg·K
+Qinf,lat = ṁ·hfg·ΔW ,  hfg≈2501 kJ/kg    tons = kW/3.517</div>
+<div class="grid">
+<label><span data-i18n="ldArea">مساحة الأرضية (m²)</span><input id="ldArea" type="number" step="any" value="100"></label>
+<label><span data-i18n="ldH">ارتفاع السقف (m)</span><input id="ldH" type="number" step="any" value="3"></label>
+<label><span data-i18n="wallA">مساحة الجدران (m²)</span><input id="wallA" type="number" step="any" value="80"></label>
+<label><span data-i18n="wallU">U الجدران (W/m²K)</span><input id="wallU" type="number" step="any" value="0.5"></label>
+<label><span data-i18n="roofA">مساحة السقف (m²)</span><input id="roofA" type="number" step="any" value="100"></label>
+<label><span data-i18n="roofU">U السقف (W/m²K)</span><input id="roofU" type="number" step="any" value="0.4"></label>
+<label><span data-i18n="glassA">مساحة الزجاج (m²)</span><input id="glassA" type="number" step="any" value="20"></label>
+<label><span data-i18n="glassU">U الزجاج (W/m²K)</span><input id="glassU" type="number" step="any" value="2"></label>
+<label>SHGC (0–1)<input id="shgc" type="number" step="any" value="0.5"></label>
+<label><span data-i18n="ldDT">فرق حرارة ΔT خارج−داخل (K)</span><input id="ldDT" type="number" step="any" value="11"></label>
+<label><span data-i18n="solar">إشعاع شمسي على الزجاج (W/m²)</span><input id="solar" type="number" step="any" value="500"></label>
+<label><span data-i18n="occ">عدد الشاغلين</span><input id="occ" type="number" step="1" value="10"></label>
+<label><span data-i18n="occS">محسوس لكل شخص (W)</span><input id="occS" type="number" step="any" value="75"></label>
+<label><span data-i18n="occL">كامن لكل شخص (W)</span><input id="occL" type="number" step="any" value="55"></label>
+<label><span data-i18n="lightW">إنارة (W)</span><input id="lightW" type="number" step="any" value="800"></label>
+<label><span data-i18n="equipW">معدات (W)</span><input id="equipW" type="number" step="any" value="1200"></label>
+<label><span data-i18n="ach">تسرّب هواء ACH (1/h)</span><input id="ach" type="number" step="any" value="0.5"></label>
+<label><span data-i18n="dW">فرق نسبة رطوبة ΔW خارج−داخل (g/kg)</span><input id="dW" type="number" step="any" value="6"></label>
+</div>
+<div class="out" id="out2" aria-live="polite"></div>
+<canvas class="chart" id="chLoad" role="img" aria-label="Load breakdown bar chart" width="900" height="300"></canvas>
+</section>
+
+<section class="card" id="s3">
+<h2 data-i18n="s3Title">3) دورة انضغاط البخار — نموذج عام موسوم</h2>
+<p class="note" data-i18n="s3Note">بلا خصائص وسيط تبريد حقيقية: COP كارنو بين حرارتي التبخير والتكثيف، وCOP فعلي = كفاءة قانون ثانٍ ηII تُدخلها × كارنو. التحميص والتبريد الفرعي يظهران كحرارتي سحب وسائل فقط ولا يدخلان الحساب العام — موسوم صراحة. التدفق الكتلي من أثر تبريد تُدخله (kJ/kg).</p>
+<div class="eq">COPCarnot = Tevap,K/(Tcond,K−Tevap,K)    COP = ηII·COPCarnot , 0&lt;ηII≤1
+Wcomp = Qevap/COP    Qcond = Qevap+Wcomp    EER = COP×3.412 Btu/Wh
+ṁ = Qevap/q_effect    COPhp = COP+1</div>
+<div class="grid">
+<label><span data-i18n="tEvap">حرارة تبخير Tevap (°C)</span><input id="tEvap" type="number" step="any" value="5"></label>
+<label><span data-i18n="tCond">حرارة تكثيف Tcond (°C)</span><input id="tCond" type="number" step="any" value="45"></label>
+<label><span data-i18n="superheat">تحميص Superheat (K)</span><input id="superheat" type="number" step="any" value="5"></label>
+<label><span data-i18n="subcool">تبريد فرعي Subcooling (K)</span><input id="subcool" type="number" step="any" value="5"></label>
+<label><span data-i18n="etaII">كفاءة قانون ثانٍ ηII (0–1)</span><input id="etaII" type="number" step="any" value="0.45"></label>
+<label><span data-i18n="capKW">قدرة تبريد Qevap (kW)</span><input id="capKW" type="number" step="any" value="10"></label>
+<label><span data-i18n="refrigEffect">أثر تبريد مدخل (kJ/kg)</span><input id="refrigEffect" type="number" step="any" value="160"></label>
+</div>
+<div class="out" id="out3" aria-live="polite"></div>
+<canvas class="chart" id="chCop" role="img" aria-label="COP versus evaporating temperature chart" width="900" height="300"></canvas>
+</section>
+
+<section class="card" id="s4">
+<h2 data-i18n="s4Title">4) جانب الهواء — تدفق إمداد ومجرى ومروحة</h2>
+<p class="note" data-i18n="s4Note">تدفق إمداد من الحمل المحسوس وΔT الإمداد، وتحجيم مجرى دائري مبسّط بطريقة السرعة المستهدفة (target-velocity): قطر من التدفق والسرعة المستهدفة، عامل احتكاك Haaland، هبوط ضغط Darcy مع خسائر وصلات K تُدخلها، قدرة مروحة، وقوانين مروحة لنسبة سرعة. ⚠ مدخلات مستقلة: الحمل المحسوس هنا (airQ) لا ينتقل تلقائياً من حمل القسم 2 — أدخله بنفسك.</p>
+<div class="eq">ṁ = Qsens/(cp·ΔT) , cp≈1.006 kJ/kg·K    V̇ = ṁ/ρ
+D = √(4V̇/(π·v))    Re = ρ·v·D/μ , μ≈1.81×10⁻⁵ Pa·s
+1/√f = −1.8·log10[(ε/D/3.7)^1.11 + 6.9/Re]   [Haaland]
+ΔP = [f·L/D + K]·ρv²/2    Pfan = V̇·ΔP/η
+Fan laws: V̇∝N , ΔP∝N² , P∝N³</div>
+<div class="grid">
+<label><span data-i18n="airQ">حمل محسوس (kW)</span><input id="airQ" type="number" step="any" value="8"></label>
+<label><span data-i18n="airDT">ΔT إمداد غرفة−إمداد (K)</span><input id="airDT" type="number" step="any" value="11"></label>
+<label><span data-i18n="airRho">كثافة هواء ρ (kg/m³)</span><input id="airRho" type="number" step="any" value="1.2"></label>
+<label><span data-i18n="ductQ">تدفق مجرى V̇ (m³/s)</span><input id="ductQ" type="number" step="any" value="0.6"></label>
+<label><span data-i18n="ductV">سرعة مجرى مستهدفة (m/s)</span><input id="ductV" type="number" step="any" value="6"></label>
+<label><span data-i18n="ductL">طول مجرى L (m)</span><input id="ductL" type="number" step="any" value="20"></label>
+<label><span data-i18n="ductRough">خشونة مجرى ε (mm)</span><input id="ductRough" type="number" step="any" value="0.09"></label>
+<label><span data-i18n="ductK">معامل خسائر وصلات K الكلي</span><input id="ductK" type="number" step="any" value="1.5"></label>
+<label><span data-i18n="fanEff">كفاءة مروحة η (0–1)</span><input id="fanEff" type="number" step="any" value="0.65"></label>
+<label><span data-i18n="speedRatio">نسبة سرعة مروحة N2/N1</span><input id="speedRatio" type="number" step="any" value="1.1"></label>
+</div>
+<div class="out" id="out4" aria-live="polite"></div>
+</section>
+
+<section class="card" id="s5">
+<h2 data-i18n="s5Title">5) ملف ماء مبرد/ساخن ومضخة — LMTD</h2>
+<p class="note" data-i18n="s5Note">تدفق ماء من Q=ṁ·cp·ΔT (ρ≈1000 kg/m³ وcp≈4.186 kJ/kg·K موسومان)، سرعة أنبوب وReynolds وHaaland وهبوط ضغط ورفع وقدرة مضخة، وLMTD لملف تيار معاكس مع فحص تقاطع الحرارات وUA=Q/LMTD.</p>
+<div class="eq">ṁ = Q/(cp·ΔT)    v = V̇/A    Re = ρ·v·D/μ
+ΔP = [f·L/D + K]·ρv²/2    head = ΔP/(ρg)    Ppump = V̇·ΔP/η
+LMTD = (ΔT1−ΔT2)/ln(ΔT1/ΔT2) , ΔT1=Th,in−Tc,out , ΔT2=Th,out−Tc,in   [counterflow]
+UA = Q/LMTD</div>
+<div class="grid">
+<label><span data-i18n="watQ">حمل ملف Q (kW)</span><input id="watQ" type="number" step="any" value="10"></label>
+<label><span data-i18n="watDT">ΔT ماء (K)</span><input id="watDT" type="number" step="any" value="5"></label>
+<label><span data-i18n="pipeD">قطر أنبوب داخلي (mm)</span><input id="pipeD" type="number" step="any" value="32"></label>
+<label><span data-i18n="pipeL">طول أنبوب L (m)</span><input id="pipeL" type="number" step="any" value="40"></label>
+<label><span data-i18n="pipeRough">خشونة أنبوب ε (mm)</span><input id="pipeRough" type="number" step="any" value="0.045"></label>
+<label><span data-i18n="pipeK">معامل خسائر وصلات K الكلي</span><input id="pipeK" type="number" step="any" value="8"></label>
+<label><span data-i18n="pumpEff">كفاءة مضخة η (0–1)</span><input id="pumpEff" type="number" step="any" value="0.7"></label>
+<label><span data-i18n="watMu">لزوجة ماء μ (mPa·s)</span><input id="watMu" type="number" step="any" value="1"></label>
+<label><span data-i18n="thIn">ساخن داخل Th,in (°C)</span><input id="thIn" type="number" step="any" value="30"></label>
+<label><span data-i18n="thOut">ساخن خارج Th,out (°C)</span><input id="thOut" type="number" step="any" value="20"></label>
+<label><span data-i18n="tcIn">بارد داخل Tc,in (°C)</span><input id="tcIn" type="number" step="any" value="10"></label>
+<label><span data-i18n="tcOut">بارد خارج Tc,out (°C)</span><input id="tcOut" type="number" step="any" value="16"></label>
+</div>
+<div class="out" id="out5" aria-live="polite"></div>
+</section>
+
+<section class="card" id="s6">
+<h2 data-i18n="s6Title">6) الطاقة والكلفة والاسترداد البسيط</h2>
+<p class="note" data-i18n="s6Note">طاقة حرارية سنوية = حمل×ساعات×عامل حمل، كهرباء = حرارية/COP، كلفة وانبعاث CO₂ بعامل تُدخله (الافتراضي تعليمي قابل للتعديل، ليس عامل شبكة رسمياً)، واسترداد بسيط مقابل COP أساسي وكلفة إضافية — بلا خصم ولا تصعيد أسعار.</p>
+<div class="eq">Ethermal = Q·hours·LF    Eelec = Ethermal/COP
+cost = Eelec·tariff    CO2 = Eelec·factor
+payback = extra capex / annual saving   [simple, no discounting]</div>
+<div class="grid">
+<label><span data-i18n="enLoad">حمل تبريد اسمي (kW)</span><input id="enLoad" type="number" step="any" value="10"></label>
+<label><span data-i18n="enHours">ساعات تشغيل سنوية (h)</span><input id="enHours" type="number" step="any" value="2000"></label>
+<label><span data-i18n="enLF">عامل حمل LF (0–1)</span><input id="enLF" type="number" step="any" value="0.6"></label>
+<label>COP<input id="enCOP" type="number" step="any" value="3.1"></label>
+<label><span data-i18n="tariff">تعرفة كهرباء (عملة/kWh)</span><input id="tariff" type="number" step="any" value="0.15"></label>
+<label><span data-i18n="co2f">عامل CO₂ مدخل (kg/kWh)</span><input id="co2f" type="number" step="any" value="0.5"></label>
+<label><span data-i18n="baseCOP">COP أساسي للمقارنة</span><input id="baseCOP" type="number" step="any" value="2.6"></label>
+<label><span data-i18n="capex">كلفة إضافية (عملة)</span><input id="capex" type="number" step="any" value="500"></label>
+</div>
+<div class="out" id="out6" aria-live="polite"></div>
+</section>
+
+<section class="card" id="s7">
+<h2 data-i18n="s7Title">7) استيراد CSV صارم — حمل ساعي وانحدار حمل–حرارة</h2>
+<p class="note" data-i18n="s7Note">الأعمدة الإلزامية بالضبط: t_c,rh_pct,load_kw — بلا اقتباس، بلا قيم فارغة أو غير منتهية، نطاقات حرارة −40..60 ورطوبة 0..100 وحمل 0..1,000,000 kW، و3..5000 صف، وحجم ملف مرفوع ≤2MB؛ الترويسة متسامحة مع حالة الأحرف والمسافات حول الأسماء والفواصل وعلامة BOM في البداية؛ أي صف فاسد يرفض الاستيراد كله مع رقم السطر. إحصاءات ودرجات-ساعة فوق أساس (كل صف = ساعة، موسوم) وارتباط وانحدار load=a+b·T مع R² وRMSE. العيّنة اصطناعية/تعليمية موسومة.</p>
+<div class="grid">
+<label><span data-i18n="csvBase">حرارة أساس لدرجات-الساعة (°C)</span><input id="csvBase" type="number" step="any" value="24"></label>
+</div>
+<label><span data-i18n="csvLab">بيانات CSV (عيّنة اصطناعية/تعليمية افتراضياً)</span>
+<textarea id="csvText" spellcheck="false">t_c,rh_pct,load_kw
+26,62,5.4
+27,58,6.0
+28,54,6.7
+29,50,7.3
+30,47,8.0
+31,44,8.6
+32,41,9.3
+33,38,9.9
+34,36,10.6
+35,34,11.2
+36,32,11.9
+37,30,12.5
+38,28,13.2
+37,31,12.4
+36,33,11.8
+35,35,11.1
+34,37,10.5
+33,40,9.8
+32,43,9.2
+31,46,8.5
+30,49,7.9
+29,52,7.2
+28,56,6.6
+27,60,5.9</textarea></label>
+<div class="row">
+<button type="button" id="csvRun" data-i18n="csvRun">تحليل CSV</button>
+<button type="button" id="csvSample" data-i18n="csvSample">تحميل العيّنة الاصطناعية</button>
+<button type="button" id="csvClear" data-i18n="csvClear">مسح CSV</button>
+<label style="flex:1;min-width:200px"><span data-i18n="csvFile">أو ارفع ملف CSV</span><input id="csvFile" type="file" accept=".csv,text/csv"></label>
+</div>
+<div class="out" id="out7" aria-live="polite"></div>
+<div id="csvTable"></div>
+<canvas class="chart" id="chCsv" role="img" aria-label="CSV load versus temperature scatter and regression" width="900" height="300"></canvas>
+</section>
+
+<section class="card" id="refs">
+<h2 data-i18n="refsTitle">المعادلات والمراجع وحدود النموذج</h2>
+<div id="refsBody"></div>
+</section>
+
+<footer>
+<p><strong>المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 36</p>
+<p><span data-i18n="contact">للتواصل</span>: Instagram <a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a> ·
+<a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-i18n="unified">المنصة الموحدة للمختبرات</a> ·
+<a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-i18n="platform">منصة المطور مرتضى</a> ·
+<a href="https://github.com/Murtaza-omr/lab-hvac-refrigeration" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI">
+<div id="sabHead">🔴 <span data-i18n="sabTitle">صابونة AI — اسألني عن المختبر</span></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sabSug"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" aria-label="Sabouna AI question"><button type="submit" data-i18n="send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+/* LAB 36 HVAC & Refrigeration Engineering Lab — Developer Mortada / المطور مرتضى
+   Educational simplified models, labelled. Not HVAC design, not ASHRAE/code compliance, not equipment selection. */
+var LANG="ar";
+var I18N={
+ar:{navDash:"اللوحة",navS1:"السيكرومترية",navS2:"الحمل",navS3:"دورة التبريد",navS4:"جانب الهواء",navS5:"الماء والمضخة",navS6:"الطاقة والكلفة",navRefs:"المراجع والحدود",
+title:"مختبر هندسة التكييف والتبريد",
+subtitle:"سيكرومترية (Magnus وStull التقريبيان موسومان)، حمل تبريد/تدفئة مبسّط موسوم، دورة انضغاط بخار عامة بـCOP كارنو وكفاءة قانون ثانٍ، جانب هواء ومجاري ومروحة، ماء مبرد/ساخن ومضخة وLMTD، طاقة سنوية وكلفة واسترداد بسيط، واستيراد CSV صارم بانحدار حمل–حرارة — حسابات حقيقية من مدخلاتك، بالعربي والإنجليزي، مع صابونة AI.",
+credit:"المطور مرتضى / Developer Mortada",
+disclaimer:"⚠️ نماذج تعليمية مبسّطة موسومة صراحة وحدودها موثقة داخل الصفحة — تعليمي فقط، ليس تصميم HVAC، ولا مطابقة ASHRAE أو أي كود، ولا اختيار معدات. العيّنة الافتراضية اصطناعية/تعليمية.",
+dashTitle:"📊 لوحة التحكم — مؤشرات حية محسوبة",dashNote:"كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير. القيمة «—» تعني غير صالح أو غير معرّف في قسمه (مثلاً هواء جاف تماماً أو قيمة ثابتة لا تُعرّف نسبة).",
+expCsv:"تصدير النتائج CSV",expJson:"تصدير النتائج JSON",logTitle:"سجل أحداث الجلسة",
+s1Title:"1) السيكرومترية — هواء رطب (تقريبات موسومة)",s1Note:"ضغط تشبع بصيغة Magnus التقريبية (فوق الماء، وتحت الصفر فوق الجليد)، نسبة رطوبة W، إنثالبي h، نقطة ندى بعكس Magnus، حرارة بصيلة رطبة بتقريب Stull (2011) الموسوم، حجم نوعي وكثافة تقريبية. ليست جداول ASHRAE الدقيقة.",
+psyT:"حرارة جافة Tdb (°C)",psyRH:"رطوبة نسبية RH (%)",psyP:"ضغط جوي P (kPa)",
+s2Title:"2) حمل التبريد/التدفئة — نموذج مبسّط موسوم (حالة مستقرة)",s2Note:"توصيل U·A·ΔT للجدران والسقف والزجاج، كسب شمسي = إشعاع×زجاج×SHGC، شاغلون محسوس/كامن، إنارة ومعدات، وتسرّب هواء ACH بمحسوس وكامن (ΔW). حالة مستقرة مبسّطة: ليس CLTD ولا RTS ولا محاكاة ساعية، وΔT موجب يعني الخارج أسخن (تبريد) وسالب يعني تدفئة والكسب الشمسي/الداخلي يخصم منها.",
+ldArea:"مساحة الأرضية (m²)",ldH:"ارتفاع السقف (m)",wallA:"مساحة الجدران (m²)",wallU:"U الجدران (W/m²K)",roofA:"مساحة السقف (m²)",roofU:"U السقف (W/m²K)",glassA:"مساحة الزجاج (m²)",glassU:"U الزجاج (W/m²K)",ldDT:"فرق حرارة ΔT خارج−داخل (K)",solar:"إشعاع شمسي على الزجاج (W/m²)",occ:"عدد الشاغلين",occS:"محسوس لكل شخص (W)",occL:"كامن لكل شخص (W)",lightW:"إنارة (W)",equipW:"معدات (W)",ach:"تسرّب هواء ACH (1/h)",dW:"فرق نسبة رطوبة ΔW خارج−داخل (g/kg)",
+s3Title:"3) دورة انضغاط البخار — نموذج عام موسوم",s3Note:"بلا خصائص وسيط تبريد حقيقية: COP كارنو بين حرارتي التبخير والتكثيف، وCOP فعلي = كفاءة قانون ثانٍ ηII تُدخلها × كارنو. التحميص والتبريد الفرعي يظهران كحرارتي سحب وسائل فقط ولا يدخلان الحساب العام — موسوم صراحة. التدفق الكتلي من أثر تبريد تُدخله (kJ/kg).",
+tEvap:"حرارة تبخير Tevap (°C)",tCond:"حرارة تكثيف Tcond (°C)",superheat:"تحميص Superheat (K)",subcool:"تبريد فرعي Subcooling (K)",etaII:"كفاءة قانون ثانٍ ηII (0–1)",capKW:"قدرة تبريد Qevap (kW)",refrigEffect:"أثر تبريد مدخل (kJ/kg)",
+s4Title:"4) جانب الهواء — تدفق إمداد ومجرى ومروحة",s4Note:"تدفق إمداد من الحمل المحسوس وΔT الإمداد، وتحجيم مجرى دائري مبسّط بطريقة السرعة المستهدفة (target-velocity): قطر من التدفق والسرعة المستهدفة، عامل احتكاك Haaland، هبوط ضغط Darcy مع خسائر وصلات K تُدخلها، قدرة مروحة، وقوانين مروحة لنسبة سرعة. ⚠ مدخلات مستقلة: الحمل المحسوس هنا (airQ) لا ينتقل تلقائياً من حمل القسم 2 — أدخله بنفسك.",
+airQ:"حمل محسوس (kW)",airDT:"ΔT إمداد غرفة−إمداد (K)",airRho:"كثافة هواء ρ (kg/m³)",ductQ:"تدفق مجرى V̇ (m³/s)",ductV:"سرعة مجرى مستهدفة (m/s)",ductL:"طول مجرى L (m)",ductRough:"خشونة مجرى ε (mm)",ductK:"معامل خسائر وصلات K الكلي",fanEff:"كفاءة مروحة η (0–1)",speedRatio:"نسبة سرعة مروحة N2/N1",
+s5Title:"5) ملف ماء مبرد/ساخن ومضخة — LMTD",s5Note:"تدفق ماء من Q=ṁ·cp·ΔT (ρ≈1000 kg/m³ وcp≈4.186 kJ/kg·K موسومان)، سرعة أنبوب وReynolds وHaaland وهبوط ضغط ورفع وقدرة مضخة، وLMTD لملف تيار معاكس مع فحص تقاطع الحرارات وUA=Q/LMTD. ⚠ مدخلات مستقلة: حمل الملف وΔT الماء هنا لا ينتقلان تلقائياً من القسمين 2 و3.",
+watQ:"حمل ملف Q (kW)",watDT:"ΔT ماء (K)",pipeD:"قطر أنبوب داخلي (mm)",pipeL:"طول أنبوب L (m)",pipeRough:"خشونة أنبوب ε (mm)",pipeK:"معامل خسائر وصلات K الكلي",pumpEff:"كفاءة مضخة η (0–1)",watMu:"لزوجة ماء μ (mPa·s)",thIn:"ساخن داخل Th,in (°C)",thOut:"ساخن خارج Th,out (°C)",tcIn:"بارد داخل Tc,in (°C)",tcOut:"بارد خارج Tc,out (°C)",
+s6Title:"6) الطاقة والكلفة والاسترداد البسيط",s6Note:"طاقة حرارية سنوية = حمل×ساعات×عامل حمل، كهرباء = حرارية/COP، كلفة وانبعاث CO₂ بعامل تُدخله (الافتراضي تعليمي قابل للتعديل، ليس عامل شبكة رسمياً)، واسترداد بسيط مقابل COP أساسي وكلفة إضافية — بلا خصم ولا تصعيد أسعار. ⚠ مدخلات مستقلة: الحمل الاسمي (enLoad) وCOP هنا (enCOP) لا ينتقلان تلقائياً من القسمين 2 و3.",
+enLoad:"حمل تبريد اسمي (kW)",enHours:"ساعات تشغيل سنوية (h)",enLF:"عامل حمل LF (0–1)",tariff:"تعرفة كهرباء (عملة/kWh)",co2f:"عامل CO₂ مدخل (kg/kWh)",baseCOP:"COP أساسي للمقارنة",capex:"كلفة إضافية (عملة)",
+s7Title:"7) استيراد CSV صارم — حمل ساعي وانحدار حمل–حرارة",s7Note:"الأعمدة الإلزامية بالضبط: t_c,rh_pct,load_kw — بلا اقتباس، بلا قيم فارغة أو غير منتهية، نطاقات حرارة −40..60 ورطوبة 0..100 وحمل 0..1,000,000 kW، و3..5000 صف، وحجم ملف مرفوع ≤2MB؛ الترويسة متسامحة مع حالة الأحرف والمسافات حول الأسماء والفواصل وعلامة BOM في البداية؛ أي صف فاسد يرفض الاستيراد كله مع رقم السطر. إحصاءات ودرجات-ساعة فوق أساس (كل صف = ساعة، موسوم) وارتباط وانحدار load=a+b·T مع R² وRMSE. العيّنة اصطناعية/تعليمية موسومة.",
+csvBase:"حرارة أساس لدرجات-الساعة (°C)",csvLab:"بيانات CSV (عيّنة اصطناعية/تعليمية افتراضياً)",csvRun:"تحليل CSV",csvSample:"تحميل العيّنة الاصطناعية",csvClear:"مسح CSV",csvFile:"أو ارفع ملف CSV",
+refsTitle:"المعادلات والمراجع وحدود النموذج",contact:"للتواصل",unified:"المنصة الموحدة للمختبرات",platform:"منصة المطور مرتضى",
+sabTitle:"صابونة AI — اسألني عن المختبر",send:"إرسال",askPh:"اسأل عن السيكرومترية، الحمل، COP، المجرى، المضخة، الطاقة، CSV…"},
+en:{navDash:"Dashboard",navS1:"Psychrometrics",navS2:"Load",navS3:"Refrigeration cycle",navS4:"Airside",navS5:"Water & pump",navS6:"Energy & cost",navRefs:"Refs & limits",
+title:"HVAC & Refrigeration Engineering Lab",
+subtitle:"Psychrometrics (labelled Magnus and Stull approximations), labelled simplified cooling/heating load, generic vapour-compression cycle with Carnot COP and second-law efficiency, airside duct and fan, chilled/hot water coil, pump and LMTD, annual energy, cost and simple payback, and strict CSV with load–temperature regression — real calculations from your inputs, Arabic and English, with Sabouna AI.",
+credit:"Developer Mortada / المطور مرتضى",
+disclaimer:"⚠️ Labelled simplified educational models with documented limits on this page — educational only, not HVAC design, not ASHRAE or code compliance, and not equipment selection. The default sample is synthetic/educational.",
+dashTitle:"📊 Dashboard — live computed indicators",dashNote:"Every indicator is computed from the section inputs below and updates instantly. “—” means invalid or undefined in its section (e.g. perfectly dry air, or a constant value that defines no ratio).",
+expCsv:"Export results CSV",expJson:"Export results JSON",logTitle:"Session event log",
+s1Title:"1) Psychrometrics — moist air (labelled approximations)",s1Note:"Saturation pressure by the approximate Magnus formula (over water, over ice below 0 °C), humidity ratio W, enthalpy h, dew point by Magnus inverse, wet-bulb by the labelled Stull (2011) fit, specific volume and approximate density. Not exact ASHRAE tables.",
+psyT:"Dry-bulb Tdb (°C)",psyRH:"Relative humidity RH (%)",psyP:"Atmospheric pressure P (kPa)",
+s2Title:"2) Cooling/heating load — labelled simplified model (steady-state)",s2Note:"Conduction U·A·ΔT for walls, roof and glass, solar gain = irradiance×glass×SHGC, occupant sensible/latent, lighting and equipment, and infiltration ACH sensible/latent (ΔW). Simplified steady-state: not CLTD, not RTS, not hourly simulation; positive ΔT means outdoors hotter (cooling), negative means heating with solar/internal gains offsetting it.",
+ldArea:"Floor area (m²)",ldH:"Ceiling height (m)",wallA:"Wall area (m²)",wallU:"Wall U (W/m²K)",roofA:"Roof area (m²)",roofU:"Roof U (W/m²K)",glassA:"Glass area (m²)",glassU:"Glass U (W/m²K)",ldDT:"ΔT outdoor−indoor (K)",solar:"Solar irradiance on glass (W/m²)",occ:"Occupants",occS:"Sensible per person (W)",occL:"Latent per person (W)",lightW:"Lighting (W)",equipW:"Equipment (W)",ach:"Infiltration ACH (1/h)",dW:"Humidity-ratio difference ΔW out−in (g/kg)",
+s3Title:"3) Vapour-compression cycle — labelled generic model",s3Note:"No real refrigerant properties: Carnot COP between evaporating and condensing temperatures, actual COP = your entered second-law efficiency ηII × Carnot. Superheat and subcooling appear only as suction/liquid temperatures and do not enter the generic calculation — explicitly labelled. Mass flow from your entered refrigerating effect (kJ/kg).",
+tEvap:"Evaporating temp Tevap (°C)",tCond:"Condensing temp Tcond (°C)",superheat:"Superheat (K)",subcool:"Subcooling (K)",etaII:"Second-law efficiency ηII (0–1)",capKW:"Cooling capacity Qevap (kW)",refrigEffect:"Entered refrigerating effect (kJ/kg)",
+s4Title:"4) Airside — supply airflow, duct and fan",s4Note:"Supply airflow from sensible load and supply ΔT, and simplified circular-duct sizing by the target-velocity method: diameter from flow and target velocity, Haaland friction factor, Darcy pressure drop with your entered fitting loss K, fan power, and fan laws for a speed ratio. ⚠ Independent inputs: the sensible load here (airQ) does not carry over automatically from the section-2 load — enter it yourself.",
+airQ:"Sensible load (kW)",airDT:"Supply ΔT room−supply (K)",airRho:"Air density ρ (kg/m³)",ductQ:"Duct flow V̇ (m³/s)",ductV:"Target duct velocity (m/s)",ductL:"Duct length L (m)",ductRough:"Duct roughness ε (mm)",ductK:"Total fitting loss coefficient K",fanEff:"Fan efficiency η (0–1)",speedRatio:"Fan speed ratio N2/N1",
+s5Title:"5) Chilled/hot water coil & pump — LMTD",s5Note:"Water flow from Q=ṁ·cp·ΔT (labelled ρ≈1000 kg/m³, cp≈4.186 kJ/kg·K), pipe velocity, Reynolds, Haaland, pressure drop, head and pump power, plus counterflow-coil LMTD with temperature-cross check and UA=Q/LMTD. ⚠ Independent inputs: coil load and water ΔT here do not carry over automatically from sections 2 and 3.",
+watQ:"Coil load Q (kW)",watDT:"Water ΔT (K)",pipeD:"Pipe inner diameter (mm)",pipeL:"Pipe length L (m)",pipeRough:"Pipe roughness ε (mm)",pipeK:"Total fitting loss coefficient K",pumpEff:"Pump efficiency η (0–1)",watMu:"Water viscosity μ (mPa·s)",thIn:"Hot in Th,in (°C)",thOut:"Hot out Th,out (°C)",tcIn:"Cold in Tc,in (°C)",tcOut:"Cold out Tc,out (°C)",
+s6Title:"6) Energy, cost & simple payback",s6Note:"Annual thermal energy = load×hours×load factor, electricity = thermal/COP, cost and CO₂ with your entered factor (default is an editable educational value, not an official grid factor), and simple payback versus a baseline COP and extra capex — no discounting or price escalation. ⚠ Independent inputs: nominal load (enLoad) and COP here (enCOP) do not carry over automatically from sections 2 and 3.",
+enLoad:"Nominal cooling load (kW)",enHours:"Annual operating hours (h)",enLF:"Load factor LF (0–1)",tariff:"Electricity tariff (currency/kWh)",co2f:"Entered CO₂ factor (kg/kWh)",baseCOP:"Baseline COP for comparison",capex:"Extra capex (currency)",
+s7Title:"7) Strict CSV import — hourly load & load–temperature regression",s7Note:"Exact required columns: t_c,rh_pct,load_kw — no quotes, no empty or non-finite values, ranges temperature −40..60, RH 0..100, load 0..1,000,000 kW, 3..5000 rows, and uploaded file size ≤2MB; the header tolerates letter case, spaces around names/commas, and a leading BOM; any bad row rejects the whole import with its line number. Statistics, degree-hours above a base (each row = 1 hour, labelled), correlation and regression load=a+b·T with R² and RMSE. The sample is labelled synthetic/educational.",
+csvBase:"Degree-hour base temperature (°C)",csvLab:"CSV data (synthetic/educational sample by default)",csvRun:"Analyse CSV",csvSample:"Load synthetic sample",csvClear:"Clear CSV",csvFile:"Or upload a CSV file",
+refsTitle:"Equations, references & model limits",contact:"Contact",unified:"Unified labs platform",platform:"Mortada Platform",
+sabTitle:"Sabouna AI — ask me about the lab",send:"Send",askPh:"Ask about psychrometrics, load, COP, duct, pump, energy, CSV…"}};
+function L(ar,en){return LANG==="ar"?ar:en;}
+function fmt(x,d){
+ if(x===null||x===undefined||typeof x!=="number"||!isFinite(x))return "—";
+ if(x!==0&&(Math.abs(x)>=1e12||Math.abs(x)<Math.pow(10,-d)))return x.toExponential(Math.max(2,d));
+ var out=x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ if(parseFloat(out.replace(/,/g,""))===0)out=out.replace("-",""); /* never -0.00 */
+ return out;
+}
+function regEq(a,b,da,db){ /* correct sign: a − |b|·T for negative slope */
+ return "load = "+fmt(a,da)+(b<0?" − "+fmt(Math.abs(b),db):" + "+fmt(b,db))+"·T";
+}
+function rngErr(v,lo,hi,ar,en){return (v<lo||v>hi)?err(ar,en):null;}
+function err(ar,en){return {ok:false,errAr:ar,errEn:en};}
+function fin(){for(var i=0;i<arguments.length;i++){if(typeof arguments[i]!=="number"||!isFinite(arguments[i]))return false;}return true;}
+
+/* ---- Pure calculation modules (unit-checked, labelled simplified) ---- */
+function pwsMagnus(T){ /* kPa, approximate: over water T>=0, over ice T<0 */
+ return T>=0?0.61094*Math.exp(17.625*T/(T+243.04)):0.61094*Math.exp(21.875*T/(T+265.5));
+}
+function calcPsychro(T,RHpct,P){
+ if(!fin(T,RHpct,P))return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(T<-40||T>60)return err("الحرارة الجافة خارج النطاق التعليمي −40..60 °C.","Dry-bulb outside the educational range −40..60 °C.");
+ if(RHpct<0||RHpct>100)return err("الرطوبة النسبية يجب أن تكون 0–100%.","Relative humidity must be 0–100%.");
+ if(P<10||P>200)return err("الضغط الجوي خارج النطاق التعليمي 10..200 kPa.","Atmospheric pressure outside the educational range 10..200 kPa.");
+ var pws=pwsMagnus(T),pw=RHpct/100*pws;
+ if(pw>=P)return err("ضغط بخار الماء يساوي/يتجاوز الضغط الجوي — حالة مستحيلة بهذه المدخلات.","Water vapour pressure meets/exceeds atmospheric pressure — impossible with these inputs.");
+ var W=0.621945*pw/(P-pw);
+ var h=1.006*T+W*(2501+1.86*T);
+ var tdp=null;
+ if(pw>0){var alpha=Math.log(pw/0.61094);
+  tdp=T>=0||pw>=0.61094?243.04*alpha/(17.625-alpha):265.5*alpha/(21.875-alpha);}
+ var tw=T*Math.atan(0.151977*Math.sqrt(RHpct+8.313659))+Math.atan(T+RHpct)-Math.atan(RHpct-1.676331)
+        +0.00391838*Math.pow(RHpct,1.5)*Math.atan(0.023101*RHpct)-4.686035; /* Stull 2011, approximate */
+ tw=Math.min(T,tw); if(RHpct>0&&tdp!==null)tw=Math.max(tdp,tw); /* Stull clamped: Tw<=Tdb always, and >=Tdp when defined */
+ var v=0.287042*(T+273.15)*(1+1.6078*W)/P;
+ var rho=(1+W)/v;
+ return {ok:true,pws:pws,pw:pw,W:W,h:h,tdp:tdp,tw:tw,v:v,rho:rho,
+   stullInRange:(T>=-20&&T<=50&&RHpct>=5&&RHpct<=99)};
+}
+function calcLoad(o){
+ if(!fin(o.area,o.height,o.wallA,o.wallU,o.roofA,o.roofU,o.glassA,o.glassU,o.shgc,o.dT,o.solar,
+         o.occ,o.occS,o.occL,o.lightW,o.equipW,o.ach,o.dWgkg))return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(o.area<0||o.height<0||o.wallA<0||o.roofA<0||o.glassA<0)return err("المساحات والارتفاع لا تكون سالبة.","Areas and height cannot be negative.");
+ if(o.wallU<0||o.roofU<0||o.glassU<0)return err("قيم U لا تكون سالبة.","U-values cannot be negative.");
+ if(o.shgc<0||o.shgc>1)return err("SHGC بين 0 و1.","SHGC must be within 0–1.");
+ if(o.dT<-40||o.dT>40)return err("ΔT خارج النطاق التعليمي −40..40 K.","ΔT outside the educational range −40..40 K.");
+ if(o.solar<0||o.occS<0||o.occL<0||o.lightW<0||o.equipW<0||o.ach<0)return err("الإشعاع والأحمال الداخلية وACH لا تكون سالبة.","Solar, internal gains and ACH cannot be negative.");
+ if(!Number.isInteger(o.occ)||o.occ<0)return err("عدد الشاغلين عدد صحيح غير سالب.","Occupants must be a non-negative integer.");
+ var rE;
+ if((rE=rngErr(o.area,0,100000,"مساحة الأرضية خارج النطاق التعليمي 0..100,000 m².","Floor area outside the educational range 0..100,000 m²."))||
+    (rE=rngErr(o.height,0,100,"ارتفاع السقف خارج النطاق التعليمي 0..100 m.","Ceiling height outside the educational range 0..100 m."))||
+    (rE=rngErr(o.wallA,0,100000,"مساحة الجدران خارج النطاق التعليمي 0..100,000 m².","Wall area outside the educational range 0..100,000 m²."))||
+    (rE=rngErr(o.roofA,0,100000,"مساحة السقف خارج النطاق التعليمي 0..100,000 m².","Roof area outside the educational range 0..100,000 m²."))||
+    (rE=rngErr(o.glassA,0,100000,"مساحة الزجاج خارج النطاق التعليمي 0..100,000 m².","Glass area outside the educational range 0..100,000 m²."))||
+    (rE=rngErr(o.wallU,0,10,"U الجدران خارج النطاق التعليمي 0..10 W/m²K.","Wall U outside the educational range 0..10 W/m²K."))||
+    (rE=rngErr(o.roofU,0,10,"U السقف خارج النطاق التعليمي 0..10 W/m²K.","Roof U outside the educational range 0..10 W/m²K."))||
+    (rE=rngErr(o.glassU,0,10,"U الزجاج خارج النطاق التعليمي 0..10 W/m²K.","Glass U outside the educational range 0..10 W/m²K."))||
+    (rE=rngErr(o.solar,0,2000,"الإشعاع الشمسي خارج النطاق التعليمي 0..2000 W/m².","Solar irradiance outside the educational range 0..2000 W/m²."))||
+    (rE=rngErr(o.occ,0,100000,"عدد الشاغلين خارج النطاق التعليمي 0..100,000.","Occupants outside the educational range 0..100,000."))||
+    (rE=rngErr(o.occS,0,1000,"المحسوس لكل شخص خارج النطاق التعليمي 0..1000 W.","Sensible per person outside the educational range 0..1000 W."))||
+    (rE=rngErr(o.occL,0,1000,"الكامن لكل شخص خارج النطاق التعليمي 0..1000 W.","Latent per person outside the educational range 0..1000 W."))||
+    (rE=rngErr(o.lightW,0,1e7,"الإنارة خارج النطاق التعليمي 0..10,000,000 W.","Lighting outside the educational range 0..10,000,000 W."))||
+    (rE=rngErr(o.equipW,0,1e7,"المعدات خارج النطاق التعليمي 0..10,000,000 W.","Equipment outside the educational range 0..10,000,000 W."))||
+    (rE=rngErr(o.ach,0,50,"ACH خارج النطاق التعليمي 0..50 1/h.","ACH outside the educational range 0..50 1/h."))||
+    (rE=rngErr(o.dWgkg,-40,40,"ΔW خارج النطاق التعليمي −40..40 g/kg.","ΔW outside the educational range −40..40 g/kg.")))return rE;
+ var ua=o.wallU*o.wallA+o.roofU*o.roofA+o.glassU*o.glassA; /* W/K */
+ var cond=ua*o.dT/1000;
+ var solarQ=o.solar*o.glassA*o.shgc/1000;
+ var occSens=o.occ*o.occS/1000,occLat=o.occ*o.occL/1000;
+ var internal=(o.lightW+o.equipW)/1000;
+ var vol=o.area*o.height;
+ var infFlow=o.ach*vol/3600,infMdot=1.2*infFlow; /* rho approx 1.2 labelled */
+ var infSens=infMdot*1.006*o.dT;
+ var infLat=infMdot*2501*(o.dWgkg/1000);
+ var sensible=cond+solarQ+occSens+internal+infSens;
+ var latent=occLat+infLat;
+ var total=sensible+latent;
+ return {ok:true,ua:ua,cond:cond,solar:solarQ,occSens:occSens,occLat:occLat,internal:internal,
+   vol:vol,infFlow:infFlow,infSens:infSens,infLat:infLat,sensible:sensible,latent:latent,
+   total:total,tons:total/3.517,heating:total<0,
+   shr:(sensible>0&&latent>0&&total>0)?sensible/total:null};
+}
+function calcCycle(o){
+ if(!fin(o.tEvap,o.tCond,o.superheat,o.subcool,o.etaII,o.capKW,o.effect))return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(o.tEvap<-60||o.tEvap>120||o.tCond<-60||o.tCond>120)
+  return err("حرارتا التبخير والتكثيف خارج النطاق التعليمي −60..120 °C.","Evaporating/condensing temperatures outside the educational range −60..120 °C.");
+ if(o.tEvap>=o.tCond)return err("حرارة التبخير يجب أن تكون أقل من حرارة التكثيف (Tevap<Tcond).","Evaporating temperature must be below condensing temperature (Tevap<Tcond).");
+ if(o.superheat<0||o.superheat>50||o.subcool<0||o.subcool>50)
+  return err("التحميص والتبريد الفرعي خارج النطاق التعليمي 0..50 K.","Superheat/subcooling outside the educational range 0..50 K.");
+ if(o.etaII<=0||o.etaII>1)return err("كفاءة القانون الثاني ηII بين 0 و1 (لا تشمل الصفر).","Second-law efficiency ηII must be in (0,1].");
+ if(o.capKW<=0||o.capKW>100000)return err("قدرة التبريد خارج النطاق التعليمي (0, 100,000] kW.","Cooling capacity outside the educational range (0, 100,000] kW.");
+ if(o.effect<=0||o.effect>5000)return err("أثر التبريد المدخل خارج النطاق التعليمي (0, 5000] kJ/kg.","Entered refrigerating effect outside the educational range (0, 5000] kJ/kg.");
+ var teK=o.tEvap+273.15,tcK=o.tCond+273.15;
+ var copCarnot=teK/(tcK-teK),cop=o.etaII*copCarnot;
+ var power=o.capKW/cop,condHeat=o.capKW+power;
+ return {ok:true,copCarnot:copCarnot,cop:cop,eer:cop*3.412,copHP:cop+1,power:power,
+   condHeat:condHeat,massFlow:o.capKW/o.effect,
+   suctionT:o.tEvap+o.superheat,liquidT:o.tCond-o.subcool};
+}
+function haaland(re,relRough){
+ if(!isFinite(re)||re<=0||!isFinite(relRough)||relRough<0||relRough>0.5)return null;
+ if(re<2300)return 64/re; /* laminar, labelled in output */
+ var t=Math.pow(relRough/3.7,1.11)+6.9/re;
+ if(!isFinite(t)||t<=0)return null;
+ var inv=-1.8*Math.log10(t);
+ if(!isFinite(inv)||inv<=0)return null;
+ var f=1/(inv*inv);
+ return (isFinite(f)&&f>0)?f:null;
+}
+function flowRegime(re){return re<2300?"laminar":(re<=4000?"transitional":"turbulent");}
+function calcAir(o){
+ if(!fin(o.qSens,o.dT,o.rho,o.ductQ,o.ductV,o.ductL,o.roughMm,o.K,o.fanEff,o.speedRatio))
+  return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(o.qSens<=0||o.qSens>100000)return err("الحمل المحسوس خارج النطاق التعليمي (0, 100,000] kW.","Sensible load outside the educational range (0, 100,000] kW.");
+ if(o.dT<=0||o.dT>50)return err("ΔT الإمداد خارج النطاق التعليمي (0, 50] K.","Supply ΔT outside the educational range (0, 50] K.");
+ if(o.rho<0.1||o.rho>5)return err("كثافة الهواء خارج النطاق التعليمي 0.1..5 kg/m³.","Air density outside the educational range 0.1..5 kg/m³.");
+ if(o.ductQ<=0||o.ductQ>1000)return err("تدفق المجرى خارج النطاق التعليمي (0, 1000] m³/s.","Duct flow outside the educational range (0, 1000] m³/s.");
+ if(o.ductV<=0||o.ductV>30)return err("سرعة المجرى خارج النطاق التعليمي (0, 30] m/s — سرعات أعلى عبثية لمجرى HVAC تعليمي.","Duct velocity outside the educational range (0, 30] m/s — higher is absurd for an educational HVAC duct.");
+ if(o.ductL<0||o.ductL>10000||o.roughMm<0||o.roughMm>50||o.K<0||o.K>1000)
+  return err("طول المجرى 0..10,000 m والخشونة 0..50 mm وK ‏0..1000 (نطاقات تعليمية).","Duct length 0..10,000 m, roughness 0..50 mm, K 0..1000 (educational ranges).");
+ if(o.fanEff<=0||o.fanEff>1)return err("كفاءة المروحة بين 0 و1 (لا تشمل الصفر).","Fan efficiency must be in (0,1].");
+ if(o.speedRatio<=0||o.speedRatio>5)return err("نسبة سرعة المروحة خارج النطاق التعليمي (0, 5].","Fan speed ratio outside the educational range (0, 5].");
+ var mdot=o.qSens/(1.006*o.dT),supply=mdot/o.rho;
+ var D=Math.sqrt(4*o.ductQ/(Math.PI*o.ductV));
+ var relRough=(o.roughMm/1000)/D;
+ if(relRough>0.1)return err("الخشونة النسبية ε/D أكبر من 0.1 — غير فيزيائية لمجرى؛ راجع الخشونة والقطر.","Relative roughness ε/D above 0.1 — unphysical for a duct; check roughness and diameter.");
+ var re=o.rho*o.ductV*D/1.81e-5;
+ var f=haaland(re,relRough);
+ if(f===null)return err("عامل الاحتكاك غير معرّف بهذه المدخلات (فيض/نطاق).","Friction factor undefined with these inputs (overflow/range).");
+ var vp=o.rho*o.ductV*o.ductV/2;
+ var dP=(f*o.ductL/D+o.K)*vp;
+ var fanPower=o.ductQ*dP/o.fanEff;
+ var r=o.speedRatio;
+ var warnings=[];
+ if(o.ductV>15)warnings.push({ar:"سرعة مجرى عالية (>15 m/s): ضجيج وهبوط ضغط كبيران عادةً — راجع السرعة المستهدفة.",
+  en:"High duct velocity (>15 m/s): usually large noise and pressure drop — check the target velocity."});
+ if(Math.abs(o.ductQ-supply)/supply>0.10)warnings.push({
+  ar:"اتساق: تدفق المجرى المدخل ("+fmt(o.ductQ,3)+" m³/s) يختلف عن تدفق الإمداد المحسوب ("+fmt(supply,3)+" m³/s) بأكثر من 10% — مدخلات مستقلة، وحّدها إن قصدت نفس التيار.",
+  en:"Consistency: entered duct flow ("+fmt(o.ductQ,3)+" m³/s) differs from computed supply flow ("+fmt(supply,3)+" m³/s) by more than 10% — independent inputs; align them if you meant the same stream."});
+ return {ok:true,mdot:mdot,supply:supply,supplyLs:supply*1000,D:D,re:re,f:f,laminar:re<2300,regime:flowRegime(re),warnings:warnings,
+   vp:vp,dP:dP,fanPower:fanPower,
+   fanLaw:{flow:o.ductQ*r,dP:dP*r*r,power:fanPower*r*r*r,flowRatio:r,dPRatio:r*r,powerRatio:r*r*r}};
+}
+function calcWater(o){
+ if(!fin(o.Q,o.dT,o.pipeDmm,o.pipeL,o.roughMm,o.K,o.pumpEff,o.muMpas,o.thIn,o.thOut,o.tcIn,o.tcOut))
+  return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(o.Q<=0||o.Q>100000)return err("حمل الملف خارج النطاق التعليمي (0, 100,000] kW.","Coil load outside the educational range (0, 100,000] kW.");
+ if(o.dT<=0||o.dT>50)return err("ΔT الماء خارج النطاق التعليمي (0, 50] K.","Water ΔT outside the educational range (0, 50] K.");
+ if(o.pipeDmm<=0||o.pipeDmm>5000||o.pipeL<0||o.pipeL>100000||o.roughMm<0||o.roughMm>50||o.K<0||o.K>1000)
+  return err("قطر الأنبوب (0, 5000] mm والطول 0..100,000 m والخشونة 0..50 mm وK ‏0..1000 (نطاقات تعليمية).","Pipe diameter (0, 5000] mm, length 0..100,000 m, roughness 0..50 mm, K 0..1000 (educational ranges).");
+ if(o.pumpEff<=0||o.pumpEff>1)return err("كفاءة المضخة بين 0 و1 (لا تشمل الصفر).","Pump efficiency must be in (0,1].");
+ if(o.muMpas<0.01||o.muMpas>1000)return err("لزوجة الماء خارج النطاق التعليمي 0.01..1000 mPa·s.","Water viscosity outside the educational range 0.01..1000 mPa·s.");
+ if(o.thIn<-60||o.thIn>150||o.thOut<-60||o.thOut>150||o.tcIn<-60||o.tcIn>150||o.tcOut<-60||o.tcOut>150)
+  return err("حرارات الملف خارج النطاق التعليمي −60..150 °C.","Coil temperatures outside the educational range −60..150 °C.");
+ if(o.thIn<=o.thOut)return err("الجانب الساخن يجب أن يبرد: Th,in أكبر من Th,out.","Hot side must cool: Th,in must exceed Th,out.");
+ if(o.tcOut<=o.tcIn)return err("الجانب البارد يجب أن يسخن: Tc,out أكبر من Tc,in.","Cold side must heat: Tc,out must exceed Tc,in.");
+ var dT1=o.thIn-o.tcOut,dT2=o.thOut-o.tcIn;
+ if(dT1<=0||dT2<=0)return err("تقاطع حرارات (temperature cross): ΔT1="+fmt(dT1,2)+" وΔT2="+fmt(dT2,2)+" — LMTD غير معرّف.","Temperature cross: ΔT1="+fmt(dT1,2)+" and ΔT2="+fmt(dT2,2)+" — LMTD undefined.");
+ var rho=1000,cp=4.186; /* labelled constants */
+ var mdot=o.Q/(cp*o.dT),flow=mdot/rho;
+ var D=o.pipeDmm/1000,area=Math.PI*D*D/4,vel=flow/area;
+ var relRoughW=(o.roughMm/1000)/D;
+ if(relRoughW>0.1)return err("الخشونة النسبية ε/D أكبر من 0.1 — غير فيزيائية لأنبوب؛ راجع الخشونة والقطر.","Relative roughness ε/D above 0.1 — unphysical for a pipe; check roughness and diameter.");
+ var re=rho*vel*D/(o.muMpas/1000);
+ var f=haaland(re,relRoughW);
+ if(f===null)return err("عامل الاحتكاك غير معرّف بهذه المدخلات (فيض/نطاق).","Friction factor undefined with these inputs (overflow/range).");
+ var dP=(f*o.pipeL/D+o.K)*rho*vel*vel/2;
+ var head=dP/(rho*9.81),pumpPower=flow*dP/o.pumpEff;
+ var lmtd=Math.abs(dT1-dT2)<1e-12?dT1:(dT1-dT2)/Math.log(dT1/dT2);
+ var cHot=o.Q/(o.thIn-o.thOut),cCold=o.Q/(o.tcOut-o.tcIn),cEntered=o.Q/o.dT;
+ var warnings=[];
+ if(vel>5)warnings.push({ar:"سرعة ماء عالية ("+fmt(vel,2)+" m/s > 5): تآكل/ضجيج وهبوط ضغط كبيران عادةً — كبّر القطر.",
+  en:"High water velocity ("+fmt(vel,2)+" m/s > 5): usually large erosion/noise and pressure drop — increase the diameter."});
+ if(Math.abs(o.dT-(o.thIn-o.thOut))/(o.thIn-o.thOut)>0.10&&Math.abs(o.dT-(o.tcOut-o.tcIn))/(o.tcOut-o.tcIn)>0.10)
+  warnings.push({
+   ar:"موازنة تيارين: C ساخن=Q/ΔTساخن="+fmt(cHot,3)+" وC بارد="+fmt(cCold,3)+" kW/K، بينما ΔT الماء المدخل ("+fmt(o.dT,2)+" K) يفترض C="+fmt(cEntered,3)+" kW/K ولا يطابق أيّاً من التيارين ضمن 10% — مدخلات مستقلة، وحّد ΔT مع التيار المقصود.",
+   en:"Two-stream balance: C_hot=Q/ΔT_hot="+fmt(cHot,3)+" and C_cold="+fmt(cCold,3)+" kW/K, while entered water ΔT ("+fmt(o.dT,2)+" K) implies C="+fmt(cEntered,3)+" kW/K and matches neither stream within 10% — independent inputs; align ΔT with the intended stream."});
+ return {ok:true,mdot:mdot,flow:flow,flowLs:flow*1000,vel:vel,re:re,f:f,laminar:re<2300,regime:flowRegime(re),
+   cHot:cHot,cCold:cCold,cEntered:cEntered,warnings:warnings,
+   dP:dP,head:head,pumpPower:pumpPower,dT1:dT1,dT2:dT2,lmtd:lmtd,ua:o.Q/lmtd};
+}
+function calcEnergy(o){
+ if(!fin(o.load,o.hours,o.lf,o.cop,o.tariff,o.co2f,o.baseCop,o.capex))return err("مدخلات غير رقمية.","Non-numeric inputs.");
+ if(o.load<0||o.load>100000)return err("الحمل الاسمي خارج النطاق التعليمي 0..100,000 kW.","Nominal load outside the educational range 0..100,000 kW.");
+ if(o.tariff<0||o.tariff>1000||o.co2f<0||o.co2f>10||o.capex<0||o.capex>1e9)
+  return err("التعرفة 0..1000 وعامل CO₂ ‏0..10 kg/kWh والكلفة الإضافية 0..1,000,000,000 (نطاقات تعليمية).","Tariff 0..1000, CO₂ factor 0..10 kg/kWh, extra capex 0..1,000,000,000 (educational ranges).");
+ if(o.hours<0||o.hours>8760)return err("ساعات التشغيل السنوية 0–8760.","Annual operating hours must be 0–8760.");
+ if(o.lf<0||o.lf>1)return err("عامل الحمل LF بين 0 و1.","Load factor LF must be within 0–1.");
+ if(o.cop<=0||o.cop>20||o.baseCop<=0||o.baseCop>20)
+  return err("COP وCOP الأساسي خارج النطاق التعليمي (0, 20].","COP and baseline COP outside the educational range (0, 20].");
+ var thermal=o.load*o.hours*o.lf;
+ var elec=thermal/o.cop,baseElec=thermal/o.baseCop;
+ var cost=elec*o.tariff,co2=elec*o.co2f;
+ var savingKwh=baseElec-elec,savingMoney=savingKwh*o.tariff;
+ var payback=(savingMoney>0)?o.capex/savingMoney:null;
+ return {ok:true,thermal:thermal,elec:elec,baseElec:baseElec,cost:cost,co2:co2,
+   savingKwh:savingKwh,savingMoney:savingMoney,payback:payback};
+}
+var CSV_NUM=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+var _csvCache={key:null,result:null};
+function parseCSV(text,baseT){
+ if(!fin(baseT))return err("حرارة الأساس غير رقمية.","Base temperature is non-numeric.");
+ if(baseT<-40||baseT>60)return err("حرارة الأساس خارج النطاق التعليمي −40..60 °C.","Base temperature outside the educational range −40..60 °C.");
+ var raw=String(text);
+ if(raw.length>2000000)return err("نص CSV أكبر من حد 2MB التعليمي — قلّل الحجم.","CSV text exceeds the 2MB educational limit — reduce its size.");
+ var cacheKey=baseT+"\u0000"+raw;
+ if(_csvCache.key===cacheKey)return _csvCache.result;
+ var result=parseCSVUncached(raw,baseT);
+ _csvCache={key:cacheKey,result:result};
+ return result;
+}
+function parseCSVUncached(text,baseT){
+ var lines=String(text).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").split("\n");
+ var rows=[],headerSeen=false;
+ for(var i=0;i<lines.length;i++){
+   var line=lines[i].trim();
+   if(line==="")continue;
+   if(line.indexOf('"')>=0)return err("السطر "+(i+1)+": الاقتباس غير مسموح في هذا الاستيراد الصارم.","Line "+(i+1)+": quotes are not allowed in this strict import.");
+   var parts=line.split(",").map(function(s){return s.trim();});
+   if(!headerSeen){
+     if(parts.length!==3||parts[0].toLowerCase()!=="t_c"||parts[1].toLowerCase()!=="rh_pct"||parts[2].toLowerCase()!=="load_kw")
+       return err("السطر "+(i+1)+": الترويسة يجب أن تكون بالضبط t_c,rh_pct,load_kw","Line "+(i+1)+": header must be exactly t_c,rh_pct,load_kw");
+     headerSeen=true;continue;
+   }
+   if(parts.length!==3)return err("السطر "+(i+1)+": يلزم 3 أعمدة بالضبط.","Line "+(i+1)+": exactly 3 columns required.");
+   for(var c=0;c<3;c++){
+     if(parts[c]==="")return err("السطر "+(i+1)+": قيمة فارغة في العمود "+(c+1)+".","Line "+(i+1)+": empty value in column "+(c+1)+".");
+     if(!CSV_NUM.test(parts[c]))return err("السطر "+(i+1)+": قيمة غير رقمية/غير منتهية «"+parts[c]+"».","Line "+(i+1)+": non-numeric/non-finite value \""+parts[c]+"\".");
+   }
+   var t=Number(parts[0]),rh=Number(parts[1]),load=Number(parts[2]);
+   if(!fin(t,rh,load))return err("السطر "+(i+1)+": قيمة غير منتهية.","Line "+(i+1)+": non-finite value.");
+   if(t<-40||t>60)return err("السطر "+(i+1)+": حرارة خارج −40..60 °C.","Line "+(i+1)+": temperature outside −40..60 °C.");
+   if(rh<0||rh>100)return err("السطر "+(i+1)+": رطوبة خارج 0–100%.","Line "+(i+1)+": RH outside 0–100%.");
+   if(load<0||load>1e6)return err("السطر "+(i+1)+": حمل خارج 0..1,000,000 kW.","Line "+(i+1)+": load outside 0..1,000,000 kW.");
+   rows.push({t:t,rh:rh,load:load});
+   if(rows.length>5000)return err("أكثر من 5000 صف — الحد الأقصى للاستيراد الصارم.","More than 5000 rows — strict import limit.");
+ }
+ if(!headerSeen)return err("لا ترويسة CSV.","No CSV header found.");
+ if(rows.length<3)return err("يلزم 3 صفوف بيانات على الأقل (وجد "+rows.length+").","At least 3 data rows required (found "+rows.length+").");
+ var n=rows.length,sumT=0,sumRH=0,sumLoad=0,degH=0,peak=rows[0];
+ rows.forEach(function(r){sumT+=r.t;sumRH+=r.rh;sumLoad+=r.load;
+   degH+=Math.max(0,r.t-baseT);if(r.load>peak.load)peak=r;});
+ var meanT=sumT/n,meanLoad=sumLoad/n;
+ var sxy=0,sxx=0,syy=0;
+ rows.forEach(function(r){sxy+=(r.t-meanT)*(r.load-meanLoad);sxx+=(r.t-meanT)*(r.t-meanT);syy+=(r.load-meanLoad)*(r.load-meanLoad);});
+ var reg=null,corr=null;
+ if(sxx>0){
+   var b=sxy/sxx,a=meanLoad-b*meanT,se=0;
+   rows.forEach(function(r){var e=r.load-(a+b*r.t);se+=e*e;});
+   var rmse=Math.sqrt(se/n);
+   var r2=syy>0?1-se/syy:null;
+   reg={a:a,b:b,r2:r2,rmse:rmse};
+   if(syy>0)corr=sxy/Math.sqrt(sxx*syy);
+ }
+ return {ok:true,rows:rows,n:n,meanT:meanT,meanRH:sumRH/n,meanLoad:meanLoad,
+   peak:peak,degreeHours:degH,baseT:baseT,corr:corr,reg:reg};
+}
+</script>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function num(id){return parseFloat($(id).value);}
+var STATE={},logLines=[]; /* entries {t,ar,en} re-rendered on language switch */
+function renderLog(){var el=$("eventLog");el.style.direction=LANG==="ar"?"rtl":"ltr";
+ el.style.textAlign=LANG==="ar"?"right":"left";
+ el.textContent=logLines.map(function(e){return e.t+"  "+(LANG==="ar"?e.ar:e.en);}).join("\n");}
+function logEv(ar,en){var t=new Date().toLocaleTimeString("en-GB");
+ logLines.unshift({t:t,ar:ar,en:en||ar});if(logLines.length>30)logLines.pop();renderLog();}
+var KPI_DEFS=[
+ {ar:"نسبة رطوبة W",en:"Humidity ratio W",unit:"g/kg",get:function(s){return s.psy.ok?fmt(s.psy.W*1000,2):"—";},raw:function(s){return s.psy.ok?s.psy.W*1000:null;}},
+ {ar:"إنثالبي h",en:"Enthalpy h",unit:"kJ/kg",get:function(s){return s.psy.ok?fmt(s.psy.h,1):"—";},raw:function(s){return s.psy.ok?s.psy.h:null;}},
+ {ar:"نقطة ندى Tdp",en:"Dew point Tdp",unit:"°C",get:function(s){return s.psy.ok?fmt(s.psy.tdp,1):"—";},raw:function(s){return s.psy.ok?s.psy.tdp:null;}},
+ {ar:"حمل كلي (مبسّط)",en:"Total load (simplified)",unit:"kW",get:function(s){return s.load.ok?fmt(s.load.total,2):"—";},raw:function(s){return s.load.ok?s.load.total:null;}},
+ {ar:"حمل بالطن",en:"Load in tons",unit:"ton",get:function(s){return s.load.ok?fmt(s.load.tons,2):"—";},raw:function(s){return s.load.ok?s.load.tons:null;}},
+ {ar:"COP فعلي (عام)",en:"Actual COP (generic)",unit:"—",get:function(s){return s.cyc.ok?fmt(s.cyc.cop,2):"—";},raw:function(s){return s.cyc.ok?s.cyc.cop:null;}},
+ {ar:"قدرة ضاغط",en:"Compressor power",unit:"kW",get:function(s){return s.cyc.ok?fmt(s.cyc.power,2):"—";},raw:function(s){return s.cyc.ok?s.cyc.power:null;}},
+ {ar:"تدفق هواء إمداد",en:"Supply airflow",unit:"L/s",get:function(s){return s.air.ok?fmt(s.air.supplyLs,0):"—";},raw:function(s){return s.air.ok?s.air.supplyLs:null;}},
+ {ar:"هبوط ضغط مجرى ΔP",en:"Duct pressure drop ΔP",unit:"Pa",get:function(s){return s.air.ok?fmt(s.air.dP,1):"—";},raw:function(s){return s.air.ok?s.air.dP:null;}},
+ {ar:"تدفق ماء",en:"Water flow",unit:"L/s",get:function(s){return s.wat.ok?fmt(s.wat.flowLs,3):"—";},raw:function(s){return s.wat.ok?s.wat.flowLs:null;}},
+ {ar:"قدرة مضخة",en:"Pump power",unit:"W",get:function(s){return s.wat.ok?fmt(s.wat.pumpPower,1):"—";},raw:function(s){return s.wat.ok?s.wat.pumpPower:null;}},
+ {ar:"LMTD ملف",en:"Coil LMTD",unit:"K",get:function(s){return s.wat.ok?fmt(s.wat.lmtd,2):"—";},raw:function(s){return s.wat.ok?s.wat.lmtd:null;}},
+ {ar:"كهرباء سنوية",en:"Annual electricity",unit:"kWh",get:function(s){return s.en.ok?fmt(s.en.elec,0):"—";},raw:function(s){return s.en.ok?s.en.elec:null;}},
+ {ar:"ذروة حمل CSV",en:"CSV peak load",unit:"kW",get:function(s){return s.csv&&s.csv.ok?fmt(s.csv.peak.load,2):"—";},raw:function(s){return s.csv&&s.csv.ok?s.csv.peak.load:null;}}
+];
+function renderKpis(){
+ var host=$("kpis");host.textContent="";
+ KPI_DEFS.forEach(function(k){
+  var d=document.createElement("div");d.className="kpi";
+  var lab=document.createElement("div");lab.className="lab";
+  lab.textContent=(LANG==="ar"?k.ar:k.en)+
+   ((k.en==="Load in tons"||k.en==="Total load (simplified)")&&STATE.load.ok&&STATE.load.heating
+     ?L(" (تدفئة)"," (heating)"):"");
+  var val=document.createElement("div");val.className="val";val.textContent=k.get(STATE);
+  var unit=document.createElement("div");unit.className="unit";unit.textContent=k.unit;
+  d.appendChild(lab);d.appendChild(val);d.appendChild(unit);host.appendChild(d);
+ });
+}
+function refsHTML(){
+ if(LANG==="ar")return '<h3>المراجع</h3><ul>'+
+ '<li>صيغة Magnus لضغط بخار التشبع (تقريب موسوم؛ فوق الماء/الجليد) وعكسها لنقطة الندى.</li>'+
+ '<li>Stull, R. (2011) — ملاءمة تجريبية لحرارة البصيلة الرطبة من الحرارة والرطوبة النسبية (تقريب موسوم، نطاقها التقريبي −20..50 °C وRH ‏5–99%).</li>'+
+ '<li>مفاهيم ASHRAE للسيكرومترية والحمل وSHGC وLMTD — هنا بصيغ تعليمية مبسّطة موسومة فقط، ليست مطابقة ASHRAE ولا كود.</li>'+
+ '<li>COP كارنو وكفاءة القانون الثاني ηII لنموذج دورة عام بلا خصائص وسيط تبريد.</li>'+
+ '<li>Haaland (1983) لعامل احتكاك Darcy–Weisbach، وقوانين المروحة (V̇∝N، ΔP∝N²، P∝N³).</li></ul>'+
+ '<h3>حدود النموذج (ملزمة)</h3><ul>'+
+ '<li>تعليمي فقط: ليس تصميم HVAC، ولا مطابقة ASHRAE أو كود، ولا اختيار معدات أو تحجيم نهائي.</li>'+
+ '<li>Magnus وStull تقريبان؛ القيم الدقيقة تحتاج جداول/معادلات سيكرومترية كاملة وضغطاً فعلياً.</li>'+
+ '<li>الحمل حالة مستقرة مبسّطة: ليس CLTD/RTS ولا محاكاة ساعية؛ لا كتلة حرارية ولا تظليل ولا جداول تشغيل ولا تسرب مفصّل.</li>'+
+ '<li>الدورة عامة: لا وسيط تبريد ولا ضغوط ولا خرائط ضاغط؛ التحميص/التبريد الفرعي لا يدخلان الحساب، وηII وأثر التبريد من إدخالك.</li>'+
+ '<li>المجرى دائري مستقيم بخسائر K من إدخالك؛ لا أكواع مفصّلة ولا تسرب مجرى ولا ضجيج. الماء بثوابت موسومة ρ وcp، وهبوط ضغط الملف/الصمامات غير مشمول إلا ضمن K الذي تُدخله.</li>'+
+ '<li>الطاقة بعامل حمل ثابت واسترداد بسيط بلا خصم؛ عامل CO₂ والتعرفة من إدخالك (الافتراضي تعليمي).</li>'+
+ '<li>عيّنة CSV الافتراضية اصطناعية/تعليمية موسومة؛ كل صف يُعامل كساعة لدرجات-الساعة؛ بياناتك تبقى على جهازك.</li></ul>';
+ return '<h3>References</h3><ul>'+
+ '<li>Magnus formula for saturation vapour pressure (labelled approximation; over water/ice) and its inverse for dew point.</li>'+
+ '<li>Stull, R. (2011) — empirical wet-bulb fit from temperature and relative humidity (labelled approximation, roughly −20..50 °C and RH 5–99%).</li>'+
+ '<li>ASHRAE concepts for psychrometrics, load, SHGC and LMTD — here only as labelled simplified educational forms, not ASHRAE or code compliance.</li>'+
+ '<li>Carnot COP and second-law efficiency ηII for a generic cycle model with no refrigerant properties.</li>'+
+ '<li>Haaland (1983) for the Darcy–Weisbach friction factor, and the fan laws (V̇∝N, ΔP∝N², P∝N³).</li></ul>'+
+ '<h3>Model limits (binding)</h3><ul>'+
+ '<li>Educational only: not HVAC design, not ASHRAE or code compliance, not equipment selection or final sizing.</li>'+
+ '<li>Magnus and Stull are approximations; exact values need full psychrometric equations/tables and actual pressure.</li>'+
+ '<li>Load is simplified steady-state: not CLTD/RTS and not hourly simulation; no thermal mass, shading, schedules or detailed infiltration.</li>'+
+ '<li>The cycle is generic: no refrigerant, pressures or compressor maps; superheat/subcooling do not enter the calculation, and ηII and refrigerating effect are your inputs.</li>'+
+ '<li>Duct is straight and circular with your entered K losses; no detailed fittings, duct leakage or noise. Water uses labelled ρ and cp constants, and coil/valve pressure drop is included only through your entered K.</li>'+
+ '<li>Energy uses a constant load factor and simple payback with no discounting; CO₂ factor and tariff are your inputs (defaults educational).</li>'+
+ '<li>The default CSV sample is labelled synthetic/educational; each row counts as one hour for degree-hours; your data stays on your device.</li></ul>';
+}
+/* Charts — generalised axes supporting negative ranges; errors clear the canvas */
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fitCanvas(cv){ /* responsive to container width, DPR capped at 2 */
+ var w=cv.clientWidth||900,h=cv.clientHeight||260;
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ var pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
+ var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.direction="ltr";ctx.textAlign="left";
+ return {ctx:ctx,W:w,H:h};
+}
+function clearChart(id,msg){var cv=$(id),f=fitCanvas(cv),ctx=f.ctx;
+ ctx.clearRect(0,0,f.W,f.H);
+ ctx.fillStyle="#ff7b7b";ctx.font="bold 15px sans-serif";ctx.direction="ltr";ctx.textAlign="center";
+ ctx.fillText(msg,f.W/2,f.H/2);ctx.textAlign="left";}
+function plotXY(cv,series,xlab,ylab,prog){
+ var f=fitCanvas(cv),ctx=f.ctx,W=f.W,H=f.H;
+ var xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+ series.forEach(function(s){s.pts.forEach(function(p){
+  if(p[0]<xmin)xmin=p[0];if(p[0]>xmax)xmax=p[0];if(p[1]<ymin)ymin=p[1];if(p[1]>ymax)ymax=p[1];});});
+ if(!isFinite(xmin)||!isFinite(ymin)){clearChart(cv.id,L("لا بيانات للرسم","No data to plot"));return;}
+ if(xmax===xmin){xmax+=1;xmin-=1;} if(ymax===ymin){ymax+=1;ymin-=1;}
+ var xpad=(xmax-xmin)*0.06,ypad=(ymax-ymin)*0.12;
+ xmin-=xpad;xmax+=xpad;ymin-=ypad;ymax+=ypad;
+ ctx.clearRect(0,0,W,H);ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9fc3dd";ctx.font=(W<420?"11px":"12px")+" sans-serif";
+ var x0=W<420?44:52,y0=H-36,x1=W-14,y1=12;
+ function X(v){return x0+(x1-x0)*(v-xmin)/(xmax-xmin);}
+ function Y(v){return y0-(y0-y1)*(v-ymin)/(ymax-ymin);}
+ ctx.beginPath();ctx.moveTo(x0,y1);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();
+ if(ymin<0&&ymax>0){ctx.strokeStyle="rgba(255,209,102,.45)";ctx.beginPath();ctx.moveTo(x0,Y(0));ctx.lineTo(x1,Y(0));ctx.stroke();}
+ ctx.fillStyle="#9fc3dd";ctx.direction="ltr";
+ ctx.textAlign="left";ctx.fillText(fmt(ymax,1),4,18);ctx.fillText(fmt(ymin,1),4,y0);
+ ctx.textAlign="left";ctx.fillText(fmt(xmin,0),x0-8,H-14);
+ ctx.textAlign="right";ctx.fillText(fmt(xmax,0),x1,H-26);
+ ctx.textAlign="right";ctx.fillText(xlab,W-14,H-14);ctx.textAlign="left";
+ ctx.save();ctx.translate(14,H/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText(ylab,0,0);ctx.restore();
+ series.forEach(function(s){
+  ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=2.4;
+  var n=Math.max(1,Math.floor(s.pts.length*prog));
+  if(s.dots){s.pts.slice(0,n).forEach(function(p){ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4,0,7);ctx.fill();});}
+  else if(s.pts.length>1){ctx.beginPath();s.pts.slice(0,Math.max(2,n)).forEach(function(p,i){i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]));});ctx.stroke();}
+  if(s.label){ctx.direction="ltr";ctx.textAlign="left";
+   /* وسيلة الإيضاح: صغّر الخط حتى يناسب عرض الكانفس فلا تُقص أبداً */
+   var lx=x0+8,avail=W-8-lx,fs=W<420?11:12;
+   ctx.font="bold "+fs+"px sans-serif";
+   while(fs>8&&ctx.measureText(s.label).width>avail){fs-=0.5;ctx.font="bold "+fs+"px sans-serif";}
+   ctx.fillText(s.label,lx,22+16*(s.li||0));
+   ctx.font=(W<420?"11px":"12px")+" sans-serif";}
+ });
+}
+function barsChart(cv,items,ylab,prog){
+ var f=fitCanvas(cv),ctx=f.ctx,W=f.W,H=f.H;
+ var vmax=0,vmin=0;
+ items.forEach(function(it){if(it.v>vmax)vmax=it.v;if(it.v<vmin)vmin=it.v;});
+ if(vmax===0&&vmin===0){clearChart(cv.id,L("كل المكونات صفر","All components zero"));return;}
+ vmax*=1.15;vmin*=1.15;
+ var narrow=W<420;
+ ctx.clearRect(0,0,W,H);ctx.font=(narrow?"10.5px":"12px")+" sans-serif";
+ var x0=narrow?38:52,y0=H-(narrow?58:44),x1=W-(narrow?8:14),y1=26;
+ function Y(v){return y0-(y0-y1)*(v-vmin)/(vmax-vmin);}
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.beginPath();ctx.moveTo(x0,y1-10);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();
+ ctx.strokeStyle="rgba(255,209,102,.6)";ctx.beginPath();ctx.moveTo(x0,Y(0));ctx.lineTo(x1,Y(0));ctx.stroke();
+ ctx.fillStyle="#9fc3dd";ctx.direction="ltr";ctx.textAlign="left";
+ ctx.fillText(fmt(vmax,1),4,18);ctx.fillText(fmt(vmin,1),4,y0);ctx.fillText(ylab,x0+4,16);
+ var bw=(x1-x0)/items.length;
+ items.forEach(function(it,i){
+  var x=x0+bw*i+bw*0.18,w=bw*0.64,h=(Y(0)-Y(it.v))*prog;
+  ctx.fillStyle=it.color;ctx.fillRect(x,Y(0)-h,w,h);
+  ctx.direction="ltr";ctx.textAlign="center";
+  ctx.fillStyle="#eaf6ff";ctx.fillText(fmt(it.v,2),x+w/2,(h>=0?Y(0)-h-5:Y(0)-h+15));
+  /* تسميات الأعمدة: على الضيق خط أصغر + مستويان متناوبان فلا تتداخل */
+  ctx.fillStyle="#9fc3dd";
+  var lfs=narrow?10.5:12;ctx.font=lfs+"px sans-serif";
+  while(lfs>8&&ctx.measureText(it.label).width>bw*1.7){lfs-=0.5;ctx.font=lfs+"px sans-serif";}
+  ctx.fillText(it.label,x+w/2,y0+16+(narrow&&i%2?15:0));ctx.textAlign="left";
+  ctx.font=(narrow?"10.5px":"12px")+" sans-serif";
+ });
+}
+function drawCharts(prog){
+ var noData=L("لا رسم — مدخلات غير صالحة","No chart — invalid inputs");
+ try{
+  if(!STATE.psy.ok)clearChart("chPsych",noData);
+  else{
+   var P=num("psyP"),series=[],cols=["#38e1ff","#34ffb2","#ffd166","#ff5ea8","#8a7dff"];
+   [20,40,60,80,100].forEach(function(rh,idx){
+    var pts=[];
+    for(var T=-10;T<=50;T+=2){var r=calcPsychro(T,rh,P);if(r.ok)pts.push([T,r.h]);}
+    series.push({pts:pts,color:cols[idx],label:idx===0?"RH 20/40/60/80/100%":null,li:0});
+   });
+   series.push({pts:[[num("psyT"),STATE.psy.h]],color:"#ffffff",dots:true,
+     label:L("نقطة التشغيل","operating point"),li:1});
+   plotXY($("chPsych"),series,"Tdb (°C)","h (kJ/kg)",prog);
+  }
+ }catch(e){clearChart("chPsych",noData);}
+ try{
+  if(!STATE.load.ok)clearChart("chLoad",noData);
+  else{var ld=STATE.load;
+   barsChart($("chLoad"),[
+    {v:ld.cond,color:"#38e1ff",label:L("توصيل","cond.")},
+    {v:ld.solar,color:"#ffd166",label:L("شمسي","solar")},
+    {v:ld.occSens,color:"#34ffb2",label:L("شاغلون","occup.")},
+    {v:ld.internal,color:"#ff5ea8",label:L("داخلي","intern.")},
+    {v:ld.infSens,color:"#8a7dff",label:L("تسرّب","inf.")},
+    {v:ld.latent,color:"#ff9f6e",label:L("كامن","latent")}
+   ],"kW",prog);
+  }
+ }catch(e){clearChart("chLoad",noData);}
+ try{
+  if(!STATE.cyc.ok)clearChart("chCop",noData);
+  else{
+   var tc=num("tCond"),eta=num("etaII"),pts2=[];
+   var teStart=Math.max(-60,tc-80),teEnd=tc-2,N=61; /* fixed sample count, never a data-driven loop */
+   if(teEnd>teStart)for(var i=0;i<N;i++){
+    var te=teStart+(teEnd-teStart)*i/(N-1),teK=te+273.15;
+    pts2.push([te,Math.min(15,eta*teK/(tc+273.15-teK))]);} /* curve truncated at COP~15 */
+   var opCop=STATE.cyc.cop;
+   plotXY($("chCop"),[
+    {pts:pts2,color:"#34ffb2",label:"COP=ηII·Te,K/(Tc,K−Te,K) "+L("(قصّ≈15)","(cap≈15)"),li:0},
+    {pts:[[num("tEvap"),Math.min(15,opCop)]],color:"#ff5ea8",dots:true,
+     label:L("نقطة التشغيل","operating point")+(opCop>15?" COP="+fmt(opCop,2)+L(" (فوق سقف الرسم)"," (above chart cap)"):""),li:1}
+   ],"Tevap (°C)","COP",prog);
+  }
+ }catch(e){clearChart("chCop",noData);}
+ try{
+  if(!STATE.csv||!STATE.csv.ok)clearChart("chCsv",noData);
+  else{
+   var c=STATE.csv,stride=Math.max(1,Math.ceil(c.rows.length/600)),plotRows=[];
+   for(var ri=0;ri<c.rows.length;ri+=stride)plotRows.push(c.rows[ri]); /* <=600 plotted points */
+   var ser=[{pts:plotRows.map(function(r){return [r.t,r.load];}),color:"#ff5ea8",dots:true,
+     label:L("صفوف CSV","CSV rows"),li:1}];
+   if(c.reg){
+    var tmin=Infinity,tmax=-Infinity;
+    c.rows.forEach(function(r){if(r.t<tmin)tmin=r.t;if(r.t>tmax)tmax=r.t;});
+    ser.unshift({pts:[[tmin,c.reg.a+c.reg.b*tmin],[tmax,c.reg.a+c.reg.b*tmax]],color:"#34ffb2",
+      label:regEq(c.reg.a,c.reg.b,2,3)+"  R²="+fmt(c.reg.r2,3),li:0});
+   }
+   plotXY($("chCsv"),ser,"t_c (°C)","load_kw (kW)",prog);
+  }
+ }catch(e){clearChart("chCsv",noData);}
+}
+var animId=null;
+function animateCharts(){
+ if(reduced){drawCharts(1);return;}
+ if(animId)cancelAnimationFrame(animId);
+ var t0=performance.now();
+ function step(t){var p=Math.min(1,(t-t0)/550);drawCharts(p);if(p<1)animId=requestAnimationFrame(step);}
+ animId=requestAnimationFrame(step);
+}
+function guardFinite(r){
+ if(!r.ok)return r;
+ for(var k in r){var v=r[k];
+  if(typeof v==="number"&&!isFinite(v))return err("نتيجة غير منتهية — قيم متطرفة خارج النطاق التعليمي.","Non-finite result — extreme values outside the educational range.");
+  if(v&&typeof v==="object"&&!Array.isArray(v)){for(var k2 in v){if(typeof v[k2]==="number"&&!isFinite(v[k2]))return err("نتيجة غير منتهية — قيم متطرفة خارج النطاق التعليمي.","Non-finite result — extreme values outside the educational range.");}}}
+ return r;
+}
+function safeSection(fn){
+ try{return guardFinite(fn());}
+ catch(e){return err("خطأ حسابي غير متوقع في هذا القسم — راجع المدخلات.","Unexpected calculation error in this section — check inputs.");}
+}
+function compute(source){
+ STATE.psy=safeSection(function(){return calcPsychro(num("psyT"),num("psyRH"),num("psyP"));});
+ STATE.load=safeSection(function(){return calcLoad({area:num("ldArea"),height:num("ldH"),wallA:num("wallA"),wallU:num("wallU"),
+  roofA:num("roofA"),roofU:num("roofU"),glassA:num("glassA"),glassU:num("glassU"),shgc:num("shgc"),dT:num("ldDT"),
+  solar:num("solar"),occ:num("occ"),occS:num("occS"),occL:num("occL"),lightW:num("lightW"),equipW:num("equipW"),
+  ach:num("ach"),dWgkg:num("dW")});});
+ STATE.cyc=safeSection(function(){return calcCycle({tEvap:num("tEvap"),tCond:num("tCond"),superheat:num("superheat"),
+  subcool:num("subcool"),etaII:num("etaII"),capKW:num("capKW"),effect:num("refrigEffect")});});
+ STATE.air=safeSection(function(){return calcAir({qSens:num("airQ"),dT:num("airDT"),rho:num("airRho"),ductQ:num("ductQ"),
+  ductV:num("ductV"),ductL:num("ductL"),roughMm:num("ductRough"),K:num("ductK"),fanEff:num("fanEff"),speedRatio:num("speedRatio")});});
+ STATE.wat=safeSection(function(){return calcWater({Q:num("watQ"),dT:num("watDT"),pipeDmm:num("pipeD"),pipeL:num("pipeL"),
+  roughMm:num("pipeRough"),K:num("pipeK"),pumpEff:num("pumpEff"),muMpas:num("watMu"),
+  thIn:num("thIn"),thOut:num("thOut"),tcIn:num("tcIn"),tcOut:num("tcOut")});});
+ STATE.en=safeSection(function(){return calcEnergy({load:num("enLoad"),hours:num("enHours"),lf:num("enLF"),cop:num("enCOP"),
+  tariff:num("tariff"),co2f:num("co2f"),baseCop:num("baseCOP"),capex:num("capex")});});
+ STATE.csv=safeSection(function(){return parseCSV($("csvText").value,num("csvBase"));});
+ var p=STATE.psy,ld=STATE.load,cy=STATE.cyc,air=STATE.air,wat=STATE.wat,en=STATE.en,cv=STATE.csv;
+ function show(id,r,build){
+  var el=$(id);
+  if(r.ok){el.classList.remove("err");
+   var lines=build();
+   (r.warnings||[]).forEach(function(w){lines.push("⚠ "+(LANG==="ar"?w.ar:w.en));});
+   el.textContent=lines.join("\n");
+  }else{el.classList.add("err");el.textContent="⛔ "+(LANG==="ar"?r.errAr:r.errEn);}
+ }
+ show("out1",p,function(){return [
+  "pws ≈ "+fmt(p.pws,3)+" kPa [Magnus]   pw = "+fmt(p.pw,3)+" kPa   W = "+fmt(p.W*1000,2)+" g/kg dry air",
+  "h = "+fmt(p.h,2)+" kJ/kg   Tdp = "+(p.tdp===null?L("— (هواء جاف تماماً)","— (perfectly dry air)"):
+   fmt(p.tdp,2)+" °C"+(p.tdp<0?L(" (فوق ماء فائق التبريد، ليست نقطة صقيع)"," (over supercooled water, not the frost point)"):""))+
+   "   Tw ≈ "+fmt(p.tw,2)+" °C [Stull"+(p.stullInRange?"":L(" — خارج نطاق ملاءمته التقريبي"," — outside its approximate fit range"))+"]",
+  "v = "+fmt(p.v,4)+" m³/kg dry air   ρ ≈ "+fmt(p.rho,3)+" kg/m³"];});
+ show("out2",ld,function(){return [
+  "UA = "+fmt(ld.ua,1)+" W/K   "+L("توصيل = ","conduction = ")+fmt(ld.cond,3)+" kW   "+L("شمسي = ","solar = ")+fmt(ld.solar,3)+" kW",
+  L("شاغلون محسوس/كامن = ","occupants sensible/latent = ")+fmt(ld.occSens,3)+" / "+fmt(ld.occLat,3)+
+   " kW   "+L("إنارة+معدات = ","lighting+equipment = ")+fmt(ld.internal,3)+" kW",
+  L("حجم = ","volume = ")+fmt(ld.vol,1)+" m³   "+L("تسرّب = ","infiltration = ")+fmt(ld.infFlow*1000,1)+" L/s, "+
+   L("محسوس ","sensible ")+fmt(ld.infSens,3)+" kW, "+L("كامن ","latent ")+fmt(ld.infLat,3)+" kW",
+  L("محسوس كلي = ","total sensible = ")+fmt(ld.sensible,3)+" kW   "+L("كامن كلي = ","total latent = ")+fmt(ld.latent,3)+
+   " kW   "+L("كلي = ","total = ")+fmt(ld.total,3)+" kW = "+fmt(ld.tons,3)+" ton   SHR = "+fmt(ld.shr,3)+
+   (ld.heating?L("  ⚠ صافي تدفئة (كلي سالب): الأطنان السالبة تعني تدفئة لا تبريد، وSHR غير معرّف هنا.",
+                 "  ⚠ Net heating (negative total): negative tons mean heating, not cooling, and SHR is undefined here."):"")+
+   L("  (مبسّط حالة مستقرة، ليس CLTD/RTS)","  (simplified steady-state, not CLTD/RTS)")];});
+ show("out3",cy,function(){return [
+  "COPCarnot = "+fmt(cy.copCarnot,3)+"   COP = ηII·COPCarnot = "+fmt(cy.cop,3)+"   EER = "+fmt(cy.eer,2)+" Btu/Wh   COPhp = "+fmt(cy.copHP,3),
+  L("قدرة ضاغط = ","compressor power = ")+fmt(cy.power,3)+" kW   "+L("حرارة مكثف = ","condenser heat = ")+fmt(cy.condHeat,3)+
+   " kW   ṁ = "+fmt(cy.massFlow,4)+" kg/s",
+  L("حرارة سحب = ","suction temp = ")+fmt(cy.suctionT,1)+" °C   "+L("حرارة سائل = ","liquid temp = ")+fmt(cy.liquidT,1)+
+   L(" °C  (تحميص/تبريد فرعي للعرض فقط، لا يدخلان النموذج العام)"," °C  (superheat/subcooling shown only, not in the generic model)")];});
+ show("out4",air,function(){return [
+  "ṁ = "+fmt(air.mdot,3)+" kg/s   "+L("تدفق إمداد = ","supply airflow = ")+fmt(air.supply,3)+" m³/s = "+fmt(air.supplyLs,0)+" L/s",
+  L("قطر مجرى = ","duct diameter = ")+fmt(air.D*1000,0)+" mm   Re = "+fmt(air.re,0)+"   f = "+fmt(air.f,4)+
+   (air.regime==="laminar"?L("  (جريان صفائحي f=64/Re)","  (laminar f=64/Re)"):
+    air.regime==="transitional"?L("  (منطقة انتقالية Re 2300–4000 — f تقريبي)","  (transitional zone Re 2300–4000 — f approximate)"):" [Haaland]")+
+   "   vp = "+fmt(air.vp,1)+" Pa",
+  "ΔP = "+fmt(air.dP,1)+" Pa   "+L("قدرة مروحة = ","fan power = ")+fmt(air.fanPower,1)+" W",
+  L("قوانين مروحة عند N2/N1=","fan laws at N2/N1=")+fmt(air.fanLaw.flowRatio,3)+": V̇ = "+fmt(air.fanLaw.flow,3)+
+   " m³/s, ΔP = "+fmt(air.fanLaw.dP,1)+" Pa, P = "+fmt(air.fanLaw.power,1)+" W"];});
+ show("out5",wat,function(){return [
+  "ṁ = "+fmt(wat.mdot,3)+" kg/s   "+L("تدفق ماء = ","water flow = ")+fmt(wat.flowLs,3)+" L/s   v = "+fmt(wat.vel,3)+" m/s",
+  "Re = "+fmt(wat.re,0)+"   f = "+fmt(wat.f,4)+
+   (wat.regime==="laminar"?L("  (صفائحي f=64/Re)","  (laminar f=64/Re)"):
+    wat.regime==="transitional"?L("  (منطقة انتقالية Re 2300–4000 — f تقريبي)","  (transitional zone Re 2300–4000 — f approximate)"):" [Haaland]")+
+   "   ΔP = "+fmt(wat.dP/1000,2)+" kPa   "+L("رفع = ","head = ")+fmt(wat.head,2)+" m   "+L("قدرة مضخة = ","pump power = ")+fmt(wat.pumpPower,1)+" W",
+  "ΔT1 = "+fmt(wat.dT1,2)+" K   ΔT2 = "+fmt(wat.dT2,2)+" K   LMTD = "+fmt(wat.lmtd,3)+" K   UA = Q/LMTD = "+fmt(wat.ua,3)+" kW/K"];});
+ show("out6",en,function(){return [
+  L("حرارية سنوية = ","annual thermal = ")+fmt(en.thermal,0)+" kWh   "+L("كهرباء = ","electricity = ")+fmt(en.elec,0)+
+   " kWh   "+L("كلفة = ","cost = ")+fmt(en.cost,2)+"   CO₂ = "+fmt(en.co2,0)+" kg = "+fmt(en.co2/1000,3)+" t",
+  L("كهرباء أساسية = ","baseline electricity = ")+fmt(en.baseElec,0)+" kWh   "+L("توفير = ","saving = ")+fmt(en.savingKwh,0)+
+   " kWh/yr = "+fmt(en.savingMoney,2)+L(" عملة/سنة"," currency/yr"),
+  en.payback===null?L("استرداد بسيط: لا توفير موجب — لا استرداد بهذه المدخلات.","Simple payback: no positive saving — no payback with these inputs.")
+   :L("استرداد بسيط = ","simple payback = ")+fmt(en.payback,2)+L(" سنة (بلا خصم)"," years (no discounting)")];});
+ show("out7",cv,function(){
+  var lines=[
+   L("صفوف = ","rows = ")+cv.n+L("   متوسط T = ","   mean T = ")+fmt(cv.meanT,2)+" °C   "+L("متوسط RH = ","mean RH = ")+fmt(cv.meanRH,1)+
+    "%   "+L("متوسط حمل = ","mean load = ")+fmt(cv.meanLoad,3)+" kW   "+L("ذروة = ","peak = ")+fmt(cv.peak.load,3)+
+    " kW "+L("عند T=","at T=")+fmt(cv.peak.t,1)+" °C",
+   L("درجات-ساعة فوق ","degree-hours above ")+fmt(cv.baseT,1)+" °C = "+fmt(cv.degreeHours,1)+" K·h"+
+    L("  (كل صف = ساعة، موسوم)","  (each row = 1 hour, labelled)")];
+  if(cv.reg)lines.push(L("ارتباط T–حمل r = ","T–load correlation r = ")+fmt(cv.corr,4)+
+    "   "+regEq(cv.reg.a,cv.reg.b,3,4)+"   R² = "+fmt(cv.reg.r2,4)+"   RMSE = "+fmt(cv.reg.rmse,3)+" kW");
+  else lines.push(L("انحدار غير ممكن: كل الحرارات متطابقة.","Regression impossible: all temperatures identical."));
+  return lines;});
+ var tbl=$("csvTable");tbl.textContent="";
+ if(cv.ok){
+  var table=document.createElement("table");
+  var head=document.createElement("tr");
+  ["t_c","rh_pct","load_kw"].forEach(function(h){var th=document.createElement("th");th.textContent=h;head.appendChild(th);});
+  table.appendChild(head);
+  cv.rows.slice(0,50).forEach(function(r){
+   var tr=document.createElement("tr");
+   [fmt(r.t,1),fmt(r.rh,0),fmt(r.load,2)].forEach(function(v){
+    var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+   table.appendChild(tr);
+  });
+  tbl.appendChild(table);
+  if(cv.rows.length>50){var note=document.createElement("p");note.className="note";
+   note.textContent=L("يُعرض أول 50 صفاً من ","Showing first 50 of ")+cv.rows.length+L(" صفاً؛ الحساب على الكل."," rows; calculation uses all.");
+   tbl.appendChild(note);}
+ }
+ renderKpis();animateCharts();
+ if(source)logEv(source);
+ window.__lab36={state:STATE,lang:LANG};
+}
+function cleanForExport(v){
+ if(typeof v==="number")return isFinite(v)?v:null;
+ if(Array.isArray(v))return v.map(cleanForExport);
+ if(v&&typeof v==="object"){var o={};for(var k in v){if(k==="rows")continue;o[k]=cleanForExport(v[k]);}return o;}
+ return v;
+}
+var csvDataSource="synthetic_sample"; /* or "user_data" once the user edits/uploads */
+function csvCell(c){
+ if(typeof c==="number"&&isFinite(c))return String(c); /* raw number, no thousands separators */
+ var s=String(c);
+ if(/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s.trim()))return s.trim(); /* pure numeric (incl. negative) stays a number */
+ if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s; /* neutralise spreadsheet formula injection (non-numeric only) */
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+var EXPORT_UNITS={
+ psychrometrics:{pws:"kPa",pw:"kPa",W:"kg/kg dry air",h:"kJ/kg",tdp:"°C",tw:"°C",v:"m³/kg dry air",rho:"kg/m³"},
+ load:{ua:"W/K",cond:"kW",solar:"kW",occSens:"kW",occLat:"kW",internal:"kW",vol:"m³",infFlow:"m³/s",
+  infSens:"kW",infLat:"kW",sensible:"kW",latent:"kW",total:"kW",tons:"ton",shr:"—"},
+ cycle:{copCarnot:"—",cop:"—",eer:"Btu/Wh",copHP:"—",power:"kW",condHeat:"kW",massFlow:"kg/s",suctionT:"°C",liquidT:"°C"},
+ airside:{mdot:"kg/s",supply:"m³/s",supplyLs:"L/s",D:"m",re:"—",f:"—",vp:"Pa",dP:"Pa",fanPower:"W"},
+ water:{mdot:"kg/s",flow:"m³/s",flowLs:"L/s",vel:"m/s",re:"—",f:"—",dP:"Pa",head:"m",pumpPower:"W",
+  dT1:"K",dT2:"K",lmtd:"K",ua:"kW/K",cHot:"kW/K",cCold:"kW/K",cEntered:"kW/K"},
+ energy:{thermal:"kWh",elec:"kWh",baseElec:"kWh",cost:"currency",co2:"kg",savingKwh:"kWh/yr",
+  savingMoney:"currency/yr",payback:"years"},
+ csv:{meanT:"°C",meanRH:"%",meanLoad:"kW",degreeHours:"K·h",baseT:"°C",corr:"—"}};
+function exportData(kind){
+ var sections={psychrometrics:STATE.psy,load:STATE.load,cycle:STATE.cyc,airside:STATE.air,
+   water:STATE.wat,energy:STATE.en,csv:STATE.csv};
+ var valid={};for(var k in sections)valid[k]=!!(sections[k]&&sections[k].ok);
+ var payload={lab:"LAB 36 HVAC & Refrigeration Engineering Lab",developer:"Developer Mortada / المطور مرتضى",
+  source:"Computed in-browser from user inputs; simplified educational models, labelled. Not HVAC design or ASHRAE/code compliance.",
+  csvDataSource:csvDataSource,units:EXPORT_UNITS,
+  exportedAt:new Date().toISOString(),valid:valid,results:cleanForExport(sections)};
+ var blob,text,name;
+ if(kind==="json"){text=JSON.stringify(payload,null,2);name="lab36-results.json";blob=new Blob([text],{type:"application/json"});}
+ else{
+  var rows=[["metric","value","unit"],
+   ["lab",payload.lab,"—"],["exported_at",payload.exportedAt,"ISO-8601"],
+   ["csv_data_source",csvDataSource,"—"],["source",payload.source,"—"]];
+  KPI_DEFS.forEach(function(k){var rv=k.raw(STATE);rows.push([k.en,rv===null?"":rv,k.unit]);});
+  for(var s in valid)rows.push(["valid_"+s,valid[s]?"true":"false","boolean"]);
+  text=rows.map(function(r){return r.map(csvCell).join(",");}).join("\n");
+  name="lab36-results.csv";blob=new Blob([text],{type:"text/csv"});
+ }
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ logEv("صُدّر "+name,"exported "+name);
+}
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(I18N[LANG][k])el.textContent=I18N[LANG][k];});
+ $("langBtn").textContent=LANG==="ar"?"English":"العربية";
+ $("sabInput").placeholder=I18N[LANG].askPh;
+ document.title=LANG==="ar"?"LAB 36 — مختبر هندسة التكييف والتبريد | HVAC & Refrigeration Engineering Lab"
+  :"LAB 36 — HVAC & Refrigeration Engineering Lab | مختبر هندسة التكييف والتبريد";
+ var nav=document.querySelector("nav");if(nav)nav.setAttribute("aria-label",L("التنقل الرئيسي","Main navigation"));
+ var chartLabels={chPsych:L("رسم الإنثالبي مقابل الحرارة عند رطوبة نسبية ثابتة","Enthalpy versus temperature at constant relative humidity"),
+  chLoad:L("رسم أعمدة تفصيل الحمل","Load breakdown bar chart"),
+  chCop:L("رسم COP مقابل حرارة التبخير","COP versus evaporating temperature chart"),
+  chCsv:L("رسم تشتت حمل CSV مقابل الحرارة مع خط الانحدار","CSV load versus temperature scatter and regression")};
+ for(var cid in chartLabels){var cvEl=$(cid);if(cvEl)cvEl.setAttribute("aria-label",chartLabels[cid]);}
+ $("sabBtn").setAttribute("aria-label",L("فتح صابونة AI","Open Sabouna AI"));
+ $("sabPanel").setAttribute("aria-label",L("محادثة صابونة AI","Sabouna AI chat"));
+ $("sabInput").setAttribute("aria-label",L("سؤال لصابونة AI","Sabouna AI question"));
+ $("refsBody").innerHTML=refsHTML();
+ renderLog();renderSuggestions();compute();
+}
+</script>
+
+<script>
+"use strict";
+/* Sabouna AI — local answers from live data; general questions via Sabouna endpoint. No key field ever. */
+var sabHistory=[];
+function sabMsg(text,who){
+ var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+function sabSuggestions(){
+ return LANG==="ar"?["شنو نسبة الرطوبة والإنثالبي هسه؟","كم حمل التبريد بالطن؟","اشرح COP دورة التبريد","كم تدفق هواء الإمداد؟","اشرح LMTD وقدرة المضخة","كم الكهرباء السنوية والاسترداد؟","شلون أستورد CSV؟","شنو حدود النموذج؟"]
+ :["What are the humidity ratio and enthalpy now?","What is the cooling load in tons?","Explain the refrigeration cycle COP","What is the supply airflow?","Explain LMTD and pump power","What are annual electricity and payback?","How do I import CSV?","What are the model limits?"];
+}
+function renderSuggestions(){
+ $("sabSug").textContent="";
+ sabSuggestions().forEach(function(q){
+  var b=document.createElement("button");b.type="button";b.textContent=q;
+  b.onclick=function(){askSabouna(q);};$("sabSug").appendChild(b);
+ });
+}
+function localAnswer(q){
+ var s=q.toLowerCase(),st=STATE;
+ function has(){for(var i=0;i<arguments.length;i++){var w=arguments[i];
+   if(/^[a-z0-9 /-]+$/.test(w)){if(new RegExp("\\b"+w.replace(/ /g,"\\s+")+"\\b").test(s))return true;}
+   else if(s.indexOf(w)>=0)return true;}return false;}
+ if(has("psychrometrics","humidity ratio","enthalpy","dew point","wet bulb","wet-bulb","relative humidity",
+        "السيكرومترية","نسبة الرطوبة","الإنثالبي","نقطة الندى","البصيلة الرطبة","الرطوبة النسبية")){
+  if(!st.psy.ok)return L("مدخلات السيكرومترية غير صالحة هسه: ","Psychrometric inputs are invalid now: ")+(LANG==="ar"?st.psy.errAr:st.psy.errEn);
+  return L("من بياناتك الحية: W=","From your live data: W=")+fmt(st.psy.W*1000,2)+L(" g/kg، h="," g/kg, h=")+fmt(st.psy.h,1)+
+   L(" kJ/kg، نقطة ندى "," kJ/kg, dew point ")+fmt(st.psy.tdp,1)+L(" °C، بصيلة رطبة تقريبية Stull "," °C, Stull approximate wet-bulb ")+
+   fmt(st.psy.tw,1)+L(" °C"," °C")+
+   (st.psy.stullInRange?"":L(" (تنبيه: Stull خارج نطاق ملاءمته التقريبي هنا)"," (note: Stull is outside its approximate fit range here)"))+
+   (st.psy.tdp!==null&&st.psy.tdp<0?L("، ونقطة الندى السالبة فوق ماء فائق التبريد وليست نقطة صقيع",", and the negative dew point is over supercooled water, not the frost point"):"")+
+   L("، كثافة تقريبية ","; approximate density ")+fmt(st.psy.rho,3)+" kg/m³.";
+ }
+ if(has("cooling load","heating load","load in tons","tons of cooling","حمل التبريد","حمل التدفئة","بالطن","طن تبريد")){
+  if(!st.load.ok)return L("مدخلات الحمل غير صالحة هسه: ","Load inputs are invalid now: ")+(LANG==="ar"?st.load.errAr:st.load.errEn);
+  return L("حملك المبسّط (حالة مستقرة، مو CLTD/RTS): محسوس ","Your simplified load (steady-state, not CLTD/RTS): sensible ")+
+   fmt(st.load.sensible,2)+L(" kW + كامن "," kW + latent ")+fmt(st.load.latent,2)+L(" kW = كلي "," kW = total ")+
+   fmt(st.load.total,2)+" kW = "+fmt(st.load.tons,2)+" ton, SHR="+fmt(st.load.shr,3)+
+   (st.load.heating?L(". صافي تدفئة: الأطنان السالبة تعني تدفئة لا تبريد وSHR غير معرّف.",". Net heating: negative tons mean heating, not cooling, and SHR is undefined.") :".");
+ }
+ if(has("vapor compression","vapour compression","refrigeration cycle","carnot",
+        "دورة التبريد","معامل الأداء","كارنو","انضغاط البخار")||
+    /(شنو|ما هو|ما هي|اشرح|explain|what is|what's)[^?؟]{0,25}\bcop\b/.test(s)||
+    /\bcop\b[^?؟]{0,25}(دورة|تبريد|cycle|refrigeration)/.test(s)||
+    /(دورة|تبريد|cycle|refrigeration)[^?؟]{0,25}\bcop\b/.test(s)){
+  if(!st.cyc.ok)return L("مدخلات الدورة غير صالحة هسه: ","Cycle inputs are invalid now: ")+(LANG==="ar"?st.cyc.errAr:st.cyc.errEn);
+  return "COPCarnot="+fmt(st.cyc.copCarnot,2)+L("، COP فعلي عام = ηII×كارنو = ",", generic actual COP = ηII×Carnot = ")+
+   fmt(st.cyc.cop,2)+", EER="+fmt(st.cyc.eer,1)+L(" Btu/Wh، قدرة ضاغط "," Btu/Wh, compressor power ")+fmt(st.cyc.power,2)+
+   L(" kW، حرارة مكثف "," kW, condenser heat ")+fmt(st.cyc.condHeat,2)+L(" kW. نموذج عام بلا وسيط تبريد حقيقي."," kW. Generic model with no real refrigerant.");
+ }
+ if(has("supply airflow","airflow","duct sizing","duct pressure","fan laws","fan power",
+        "تدفق هواء الإمداد","تدفق الهواء","مجاري الهواء","قوانين المروحة","قدرة المروحة","هبوط ضغط المجرى")){
+  if(!st.air.ok)return L("مدخلات جانب الهواء غير صالحة هسه: ","Airside inputs are invalid now: ")+(LANG==="ar"?st.air.errAr:st.air.errEn);
+  return L("تدفق إمداد ","Supply airflow ")+fmt(st.air.supplyLs,0)+L(" L/s، قطر مجرى "," L/s, duct diameter ")+fmt(st.air.D*1000,0)+
+   " mm, ΔP="+fmt(st.air.dP,1)+L(" Pa، قدرة مروحة "," Pa, fan power ")+fmt(st.air.fanPower,0)+
+   L(" W. قوانين المروحة: التدفق ∝ السرعة والضغط ∝ مربعها والقدرة ∝ مكعبها."," W. Fan laws: flow ∝ speed, pressure ∝ speed², power ∝ speed³.");
+ }
+ if(has("lmtd","chilled water","pump power","water flow","الماء المبرد","قدرة المضخة","تدفق الماء","ملف الماء")){
+  if(!st.wat.ok)return L("مدخلات الماء غير صالحة هسه: ","Water inputs are invalid now: ")+(LANG==="ar"?st.wat.errAr:st.wat.errEn);
+  return L("تدفق ماء ","Water flow ")+fmt(st.wat.flowLs,3)+" L/s, ΔP="+fmt(st.wat.dP/1000,2)+L(" kPa، رفع "," kPa, head ")+
+   fmt(st.wat.head,2)+L(" m، قدرة مضخة "," m, pump power ")+fmt(st.wat.pumpPower,0)+" W, LMTD="+fmt(st.wat.lmtd,2)+
+   " K, UA="+fmt(st.wat.ua,3)+" kW/K.";
+ }
+ if(has("annual electricity","annual energy","energy cost","payback","الكهرباء السنوية","استهلاك الطاقة","كلفة الطاقة","فترة الاسترداد","الاسترداد البسيط")){
+  if(!st.en.ok)return L("مدخلات الطاقة غير صالحة هسه: ","Energy inputs are invalid now: ")+(LANG==="ar"?st.en.errAr:st.en.errEn);
+  return L("كهرباء سنوية ","Annual electricity ")+fmt(st.en.elec,0)+L(" kWh، كلفة "," kWh, cost ")+fmt(st.en.cost,0)+
+   ", CO₂="+fmt(st.en.co2/1000,2)+L(" t بعاملك المدخل، توفير "," t with your entered factor, saving ")+fmt(st.en.savingKwh,0)+
+   L(" kWh/سنة، استرداد بسيط "," kWh/yr, simple payback ")+
+   (st.en.payback===null?L("لا يوجد (لا توفير موجب)","none (no positive saving)"):fmt(st.en.payback,2)+L(" سنة"," years"))+".";
+ }
+ if((has("csv","regression","انحدار")&&
+     has("import","upload","paste","lab","project","data","load","استورد","ارفع","الصق","مختبر","مشروع","بيانات","حمل"))||
+    has("درجات-ساعة","degree-hours","degree hours")){
+  var base=L("الصق CSV بترويسة t_c,rh_pct,load_kw بالضبط أو ارفع ملفاً؛ بلا اقتباس، وأي صف فاسد يرفض الكل مع رقم السطر. ",
+             "Paste CSV with the exact header t_c,rh_pct,load_kw or upload a file; no quotes, and any bad row rejects everything with its line number. ");
+  if(st.csv&&st.csv.ok){base+=L("نتيجتك الحالية: ذروة ","Your current result: peak ")+fmt(st.csv.peak.load,2)+
+   L(" kW، درجات-ساعة "," kW, degree-hours ")+fmt(st.csv.degreeHours,0)+" K·h";
+   if(st.csv.reg)base+=", "+regEq(st.csv.reg.a,st.csv.reg.b,2,3)+", R²="+fmt(st.csv.reg.r2,3)+
+    ", RMSE="+fmt(st.csv.reg.rmse,2)+" kW";
+   base+=".";}
+  return base;
+ }
+ if(has("model limits","حدود النموذج")||
+    (has("ashrae")&&has("lab","project","limits","مختبر","مشروع","حدود"))){
+  return L("كل النماذج تعليمية مبسّطة موسومة: مو تصميم HVAC، مو مطابقة ASHRAE أو كود، مو اختيار معدات. التفاصيل بقسم «المراجع والحدود» أسفل الصفحة.",
+           "All models are labelled simplified educational models: not HVAC design, not ASHRAE or code compliance, not equipment selection. Details are in the References & limits section.");
+ }
+ if(((has("dashboard","لوحة التحكم"))&&has("lab","project","this","مختبر","مشروع","هذا"))||
+    has("how to use this lab","شلون أستخدم المختبر","كيف أستخدم المختبر")){
+  return L("غيّر أي مدخل بالأقسام السبعة ولوحة التحكم (14 مؤشراً) والرسوم تتحدث فوراً. صدّر CSV/JSON من اللوحة، واستورد بياناتك بقسم CSV. أنا صابونة AI: أسئلة المختبر أجاوبها من بياناتك الحية هنا، والأسئلة العامة أرسلها لخدمة صابونة.",
+           "Change any input in the seven sections and the dashboard (14 indicators) and charts update instantly. Export CSV/JSON from the dashboard and import your data in the CSV section. I am Sabouna AI: lab questions I answer from your live data here; general questions go to the Sabouna service.");
+ }
+ if(has("who made you","who made this lab","who developed you","who developed this lab",
+        "من صنعك","من صنع هذا المختبر","من المطور")){
+  return L("هذا LAB 36 ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS، من المطور مرتضى / Developer Mortada. وأنا صابونة AI مساعدتك داخل المختبر.",
+           "This is LAB 36 in MURTAZA ENGINEERING & TECHNOLOGY LABS, by Developer Mortada / المطور مرتضى. I am Sabouna AI, your assistant inside the lab.");
+ }
+ return null;
+}
+function askSabouna(q){
+ if(!q||!q.trim())return;
+ sabMsg(q,"me");
+ var local=localAnswer(q);
+ if(local){sabMsg(local,"sab");return;} /* local Q&A from live data NEVER enters sabHistory sent to the server */
+ var thinking=sabMsg(L("صابونة تفكّر…","Sabouna is thinking…"),"sab");
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},25000):null;
+ fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+  method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
+  body:JSON.stringify({message:q,project:"lab-hvac-refrigeration",lang:LANG,history:sabHistory.slice(-10)})
+ }).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,status:r.status,j:j};});})
+ .then(function(res){if(timer)clearTimeout(timer);
+  var reply=(res.ok&&res.j&&typeof res.j.reply==="string"&&res.j.reply.trim())?res.j.reply:null;
+  if(!reply){ /* HTTP error / empty reply: show notice, save NOTHING to history */
+   thinking.textContent=L("خدمة صابونة غير متاحة حالياً — جرّب سؤالاً عن المختبر وأجاوبك من البيانات الحية.",
+                     "The Sabouna service is unavailable right now — ask a lab question and I will answer from the live data.");
+   return;}
+  thinking.textContent=reply;
+  sabHistory.push({role:"user",content:q},{role:"assistant",content:reply});sabHistory=sabHistory.slice(-10);
+ }).catch(function(){if(timer)clearTimeout(timer); /* network failure: notice only, nothing saved */
+  thinking.textContent=L("تعذّر الوصول لخدمة صابونة — أسئلة المختبر أجاوبها محلياً من بياناتك الحية.",
+                         "Could not reach the Sabouna service — lab questions I answer locally from your live data.");
+ });
+}
+/* Eyes follow pointer/touch */
+function moveEyes(e){
+ var b=$("sabBtn").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ var dx=e.clientX-cx,dy=e.clientY-cy,d=Math.max(1,Math.hypot(dx,dy)),m=Math.min(4,d/40);
+ document.querySelectorAll("#sabBtn .pupil").forEach(function(p){
+  p.style.transform="translate("+(dx/d*m)+"px,"+(dy/d*m)+"px)";
+ });
+}
+document.addEventListener("pointermove",moveEyes,{passive:true});
+document.addEventListener("pointerdown",moveEyes,{passive:true});
+$("sabBtn").addEventListener("click",function(){
+ var p=$("sabPanel");p.classList.toggle("open");
+ $("sabBtn").setAttribute("aria-expanded",p.classList.contains("open")?"true":"false");
+ if(p.classList.contains("open"))$("sabInput").focus();
+ if(p.classList.contains("open")&&$("sabMsgs").children.length===0)
+  sabMsg(L("هلا! أنا صابونة AI 🔴 اسألني عن السيكرومترية، حمل التبريد، COP، المجرى والمروحة، المضخة وLMTD، الطاقة أو CSV — أجاوب من بياناتك الحية.",
+           "Hi! I am Sabouna AI 🔴 Ask me about psychrometrics, cooling load, COP, duct and fan, pump and LMTD, energy or CSV — I answer from your live data."),"sab");
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){
+ $("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}});
+$("sabForm").addEventListener("submit",function(e){e.preventDefault();var v=$("sabInput").value;$("sabInput").value="";askSabouna(v);});
+/* Wiring */
+var SAMPLE_CSV=$("csvText").value;
+document.querySelectorAll("input").forEach(function(el){
+ if(el.id==="sabInput"||el.id==="csvFile")return;
+ el.addEventListener("input",function(){compute();});
+});
+var csvDebounce=null;
+$("csvText").addEventListener("input",function(){
+ csvDataSource="user_data";
+ if(csvDebounce)clearTimeout(csvDebounce);
+ csvDebounce=setTimeout(function(){compute();},250); /* light debounce for CSV typing only */
+});
+$("csvRun").addEventListener("click",function(){compute();
+ if(STATE.csv.ok)logEv("حُلّل CSV: "+STATE.csv.n+" صف، ذروة "+fmt(STATE.csv.peak.load,2)+" kW",
+                        "CSV analysed: "+STATE.csv.n+" rows, peak "+fmt(STATE.csv.peak.load,2)+" kW");
+ else logEv("رُفض CSV","CSV rejected");});
+$("csvSample").addEventListener("click",function(){$("csvText").value=SAMPLE_CSV;csvDataSource="synthetic_sample";compute();
+ logEv("حُمّلت عيّنة CSV الاصطناعية/التعليمية","Synthetic/educational CSV sample loaded");});
+$("csvClear").addEventListener("click",function(){$("csvText").value="";csvDataSource="user_data";compute();
+ logEv("مُسح CSV","CSV cleared");});
+$("csvFile").addEventListener("change",function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ if(f.size>2*1024*1024){ /* 2MB limit checked before reading */
+  var msg=L("⛔ ملف CSV أكبر من حد 2MB — لم يُقرأ. قلّل الحجم أو الصق جزءاً منه.",
+            "⛔ CSV file exceeds the 2MB limit — not read. Reduce its size or paste part of it.");
+  var out=$("out7");out.classList.add("err");out.textContent=msg;
+  logEv("رُفض ملف CSV أكبر من 2MB: "+f.name,"CSV file over 2MB rejected: "+f.name);
+  $("csvFile").value="";return;}
+ var r=new FileReader();
+ r.onload=function(){$("csvText").value=String(r.result||"");csvDataSource="user_data";compute();
+  logEv("حُمّل ملف CSV: "+f.name,"CSV file loaded: "+f.name);$("csvFile").value="";};
+ r.onerror=function(){logEv("فشلت قراءة ملف CSV: "+f.name,"CSV file read failed: "+f.name);$("csvFile").value="";};
+ r.readAsText(f);
+});
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+ if(resizeTimer)clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(function(){drawCharts(1);},150);
+});
+$("expCsv").addEventListener("click",function(){exportData("csv");});
+$("expJson").addEventListener("click",function(){exportData("json");});
+$("langBtn").addEventListener("click",function(){LANG=LANG==="ar"?"en":"ar";applyLang();
+ logEv("اللغة ← "+LANG,"language → "+LANG);});
+applyLang();
+logEv("حُمّل LAB 36 — 14 مؤشراً حياً وعيّنة CSV اصطناعية/تعليمية",
+      "LAB 36 loaded — 14 live indicators, synthetic/educational CSV sample");
+</script>
+
+<script>/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="network",CAP="LIVE NETWORK · REAL-TIME MOTION";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowColor=p.c;px.shadowBlur=9;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+function loop(){if(!running)return;t+=.016;draw();raf=requestAnimationFrame(loop);}
+resize();addEventListener("resize",function(){resize();if(reduced)draw();});
+if(reduced){t=1.2;draw();}
+else{loop();
+  document.addEventListener("visibilitychange",function(){
+    running=!document.hidden;if(running)loop();else cancelAnimationFrame(raf);});}
+})();</script>
+
+</body>
+</html>
